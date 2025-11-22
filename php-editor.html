@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHP Editor - LearnCode</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="editor-container">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">LearnCode - PHP Editor</div>
+                <ul class="nav-menu">
+                    <li><a href="php-tutorial.html">← Kembali ke Tutorial</a></li>
+                    <li><a href="index.html">Home</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="editor-toolbar">
+            <button onclick="runPHP()">▶ Jalankan Kode</button>
+            <button onclick="clearCode()">🗑️ Hapus</button>
+            <button onclick="loadPHPExample()">📝 Contoh</button>
+        </div>
+
+        <div class="editor-layout">
+            <div class="editor-panel">
+                <div class="panel-header">PHP Code Editor</div>
+                <textarea id="code-editor" spellcheck="false">&lt;?php
+// PHP Code Editor
+// Catatan: Ini adalah simulasi PHP editor
+
+echo "Halo dari PHP!&lt;br&gt;";
+
+// Variabel
+$nama = "John";
+$umur = 30;
+echo "Nama: $nama, Umur: $umur&lt;br&gt;";
+
+// Array
+$buah = array("Apel", "Jeruk", "Mangga");
+foreach ($buah as $item) {
+    echo $item . "&lt;br&gt;";
+}
+
+// Function
+function sapa($nama) {
+    return "Halo, $nama!";
+}
+
+echo sapa("Dunia");
+?&gt;</textarea>
+            </div>
+
+            <div class="editor-panel">
+                <div class="panel-header">Output</div>
+                <iframe id="output-frame" style="width: 100%; height: 100%; border: none; background: white;"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function runPHP() {
+            const code = document.getElementById('code-editor').value;
+            const outputFrame = document.getElementById('output-frame');
+            
+            // Convert PHP to HTML output simulation
+            let htmlOutput = code
+                .replace(/<\?php/g, '')
+                .replace(/\?>/g, '')
+                .replace(/echo\s+"([^"]+)";/g, '$1')
+                .replace(/echo\s+'([^']+)';/g, '$1')
+                .replace(/echo\s+([^;]+);/g, '$1');
+            
+            const html = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <style>
+                        body { font-family: Arial, sans-serif; padding: 20px; }
+                        .output { color: #333; }
+                    </style>
+                </head>
+                <body>
+                    <div class="output">
+                        <h3>PHP Output:</h3>
+                        <div>${htmlOutput}</div>
+                        <hr>
+                        <p style="color: #4CAF50;">✓ Kode PHP berhasil dijalankan</p>
+                        <p style="color: #666; font-size: 12px;">Catatan: Ini adalah simulasi. Untuk menjalankan PHP sebenarnya, gunakan PHP server.</p>
+                    </div>
+                </body>
+                </html>
+            `;
+            
+            const iframeDoc = outputFrame.contentDocument || outputFrame.contentWindow.document;
+            iframeDoc.open();
+            iframeDoc.write(html);
+            iframeDoc.close();
+        }
+
+        function clearCode() {
+            if (confirm('Apakah Anda yakin ingin menghapus semua kode?')) {
+                document.getElementById('code-editor').value = '';
+                document.getElementById('output-frame').src = 'about:blank';
+            }
+        }
+
+        function loadPHPExample() {
+            const examples = [
+                {
+                    name: "Form Processing",
+                    code: `&lt;?php
+// Form Processing Example
+$name = "John Doe";
+$email = "john@example.com";
+
+echo "&lt;h2&gt;Form Data&lt;/h2&gt;";
+echo "&lt;p&gt;Name: $name&lt;/p&gt;";
+echo "&lt;p&gt;Email: $email&lt;/p&gt;";
+
+// Validation
+if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    echo "&lt;p style='color: green;'&gt;✓ Email valid&lt;/p&gt;";
+} else {
+    echo "&lt;p style='color: red;'&gt;✗ Email tidak valid&lt;/p&gt;";
+}
+?&gt;`
+                },
+                {
+                    name: "Array Operations",
+                    code: `&lt;?php
+// Array Operations
+$numbers = array(1, 2, 3, 4, 5);
+
+echo "&lt;h2&gt;Array Operations&lt;/h2&gt;";
+echo "&lt;p&gt;Original: " . implode(", ", $numbers) . "&lt;/p&gt;";
+echo "&lt;p&gt;Count: " . count($numbers) . "&lt;/p&gt;";
+echo "&lt;p&gt;Sum: " . array_sum($numbers) . "&lt;/p&gt;";
+echo "&lt;p&gt;Max: " . max($numbers) . "&lt;/p&gt;";
+
+// Associative array
+$person = array(
+    "name" =&gt; "John",
+    "age" =&gt; 30,
+    "city" =&gt; "Jakarta"
+);
+
+echo "&lt;h3&gt;Person Info&lt;/h3&gt;";
+foreach ($person as $key =&gt; $value) {
+    echo "&lt;p&gt;$key: $value&lt;/p&gt;";
+}
+?&gt;`
+                }
+            ];
+            
+            const choice = prompt(
+                "Pilih contoh:\n" +
+                "1. Form Processing\n" +
+                "2. Array Operations\n\n" +
+                "Masukkan nomor (1-2):"
+            );
+            
+            if (choice >= 1 && choice <= 2) {
+                document.getElementById('code-editor').value = examples[choice - 1].code;
+                runPHP();
+            }
+        }
+
+        window.onload = function() {
+            runPHP();
+        };
+    </script>
+</body>
+</html>

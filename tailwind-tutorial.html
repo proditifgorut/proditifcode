@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Tailwind CSS - LearnCode</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">LearnCode</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="html-tutorial.html">HTML</a></li>
+                <li><a href="css-tutorial.html">CSS</a></li>
+                <li><a href="js-tutorial.html">JavaScript</a></li>
+                <li><a href="python-tutorial.html">Python</a></li>
+                <li><a href="php-tutorial.html">PHP</a></li>
+                <li><a href="react-tutorial.html">React</a></li>
+                <li><a href="typescript-tutorial.html">TypeScript</a></li>
+                <li><a href="java-tutorial.html">Java</a></li>
+                <li><a href="cpp-tutorial.html">C++</a></li>
+                <li><a href="sql-tutorial.html">SQL</a></li>
+                <li><a href="tailwind-tutorial.html">Tailwind</a></li>
+                <li><a href="angular-tutorial.html">Angular</a></li>
+                <li><a href="chakra-tutorial.html">Chakra UI</a></li>
+                <li><a href="shadcn-tutorial.html">Shadcn UI</a></li>
+                <li><a href="editor.html" class="try-btn">Try Editor</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="tutorial-container">
+        <aside class="sidebar">
+            <h3>Tutorial Tailwind CSS</h3>
+            <ul>
+                <li><a href="#intro" class="active">Pengenalan</a></li>
+                <li><a href="#install">Installation</a></li>
+                <li><a href="#utility">Utility Classes</a></li>
+                <li><a href="#layout">Layout</a></li>
+                <li><a href="#flexbox">Flexbox</a></li>
+                <li><a href="#grid">Grid</a></li>
+                <li><a href="#responsive">Responsive</a></li>
+                <li><a href="#colors">Colors</a></li>
+                <li><a href="#components">Components</a></li>
+                <li><a href="#customization">Customization</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <h1 id="intro">Tutorial Tailwind CSS</h1>
+            <p>Tailwind CSS adalah utility-first CSS framework yang memungkinkan Anda membangun design custom tanpa meninggalkan HTML. Tailwind menyediakan low-level utility classes untuk styling.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Tailwind CSS</div>
+                <pre><code>&lt;div class="bg-blue-500 text-white p-4 rounded-lg shadow-lg"&gt;
+    &lt;h1 class="text-2xl font-bold"&gt;Halo Tailwind!&lt;/h1&gt;
+    &lt;p class="mt-2"&gt;Utility-first CSS framework&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+
+            <a href="tailwind-editor.html" class="try-button">Coba Tailwind Editor →</a>
+
+            <h2 id="install">Installation</h2>
+            <p>Ada beberapa cara untuk menginstall Tailwind CSS di project Anda.</p>
+
+            <div class="code-example">
+                <div class="code-header">Install via npm</div>
+                <pre><code>// Install Tailwind CSS
+npm install -D tailwindcss
+npx tailwindcss init
+
+// tailwind.config.js
+module.exports = {
+  content: ["./src/**/*.{html,js}"],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+}
+
+// src/input.css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+// Build CSS
+npx tailwindcss -i ./src/input.css -o ./dist/output.css --watch</code></pre>
+            </div>
+
+            <div class="code-example">
+                <div class="code-header">CDN (untuk testing)</div>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1 class="text-3xl font-bold underline"&gt;
+        Hello Tailwind!
+    &lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+
+            <h2 id="utility">Utility Classes</h2>
+            <p>Tailwind menyediakan ribuan utility classes untuk styling. Setiap class melakukan satu hal spesifik.</p>
+
+            <div class="code-example">
+                <div class="code-header">Text & Typography</div>
+                <pre><code>&lt;!-- Font Size --&gt;
+&lt;p class="text-xs"&gt;Extra Small&lt;/p&gt;
+&lt;p class="text-sm"&gt;Small&lt;/p&gt;
+&lt;p class="text-base"&gt;Base&lt;/p&gt;
+&lt;p class="text-lg"&gt;Large&lt;/p&gt;
+&lt;p class="text-xl"&gt;Extra Large&lt;/p&gt;
+&lt;p class="text-2xl"&gt;2X Large&lt;/p&gt;
+
+&lt;!-- Font Weight --&gt;
+&lt;p class="font-light"&gt;Light&lt;/p&gt;
+&lt;p class="font-normal"&gt;Normal&lt;/p&gt;
+&lt;p class="font-medium"&gt;Medium&lt;/p&gt;
+&lt;p class="font-bold"&gt;Bold&lt;/p&gt;
+
+&lt;!-- Text Color --&gt;
+&lt;p class="text-gray-500"&gt;Gray Text&lt;/p&gt;
+&lt;p class="text-blue-600"&gt;Blue Text&lt;/p&gt;
+&lt;p class="text-red-500"&gt;Red Text&lt;/p&gt;
+
+&lt;!-- Text Alignment --&gt;
+&lt;p class="text-left"&gt;Left&lt;/p&gt;
+&lt;p class="text-center"&gt;Center&lt;/p&gt;
+&lt;p class="text-right"&gt;Right&lt;/p&gt;</code></pre>
+            </div>
+
+            <div class="code-example">
+                <div class="code-header">Spacing (Margin & Padding)</div>
+                <pre><code>&lt;!-- Padding --&gt;
+&lt;div class="p-4"&gt;Padding all sides&lt;/div&gt;
+&lt;div class="px-4"&gt;Padding horizontal&lt;/div&gt;
+&lt;div class="py-4"&gt;Padding vertical&lt;/div&gt;
+&lt;div class="pt-4"&gt;Padding top&lt;/div&gt;
+&lt;div class="pr-4"&gt;Padding right&lt;/div&gt;
+&lt;div class="pb-4"&gt;Padding bottom&lt;/div&gt;
+&lt;div class="pl-4"&gt;Padding left&lt;/div&gt;
+
+&lt;!-- Margin --&gt;
+&lt;div class="m-4"&gt;Margin all sides&lt;/div&gt;
+&lt;div class="mx-auto"&gt;Center horizontally&lt;/div&gt;
+&lt;div class="mt-8"&gt;Margin top&lt;/div&gt;
+&lt;div class="-mt-4"&gt;Negative margin top&lt;/div&gt;</code></pre>
+            </div>
+
+            <h2 id="layout">Layout</h2>
+            <p>Tailwind menyediakan utilities untuk mengatur layout dengan display, position, dan sizing.</p>
+
+            <div class="code-example">
+                <div class="code-header">Display & Position</div>
+                <pre><code>&lt;!-- Display --&gt;
+&lt;div class="block"&gt;Block&lt;/div&gt;
+&lt;div class="inline-block"&gt;Inline Block&lt;/div&gt;
+&lt;div class="inline"&gt;Inline&lt;/div&gt;
+&lt;div class="flex"&gt;Flex&lt;/div&gt;
+&lt;div class="grid"&gt;Grid&lt;/div&gt;
+&lt;div class="hidden"&gt;Hidden&lt;/div&gt;
+
+&lt;!-- Position --&gt;
+&lt;div class="relative"&gt;Relative&lt;/div&gt;
+&lt;div class="absolute top-0 right-0"&gt;Absolute&lt;/div&gt;
+&lt;div class="fixed bottom-0 left-0"&gt;Fixed&lt;/div&gt;
+&lt;div class="sticky top-0"&gt;Sticky&lt;/div&gt;
+
+&lt;!-- Width & Height --&gt;
+&lt;div class="w-full"&gt;Full width&lt;/div&gt;
+&lt;div class="w-1/2"&gt;Half width&lt;/div&gt;
+&lt;div class="w-64"&gt;Fixed width (16rem)&lt;/div&gt;
+&lt;div class="h-screen"&gt;Full viewport height&lt;/div&gt;</code></pre>
+            </div>
+
+            <h2 id="flexbox">Flexbox</h2>
+            <p>Tailwind membuat Flexbox sangat mudah dengan utility classes yang intuitif.</p>
+
+            <div class="code-example">
+                <div class="code-header">Flexbox Layout</div>
+                <pre><code>&lt;!-- Basic Flex Container --&gt;
+&lt;div class="flex"&gt;
+    &lt;div&gt;Item 1&lt;/div&gt;
+    &lt;div&gt;Item 2&lt;/div&gt;
+    &lt;div&gt;Item 3&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Flex Direction --&gt;
+&lt;div class="flex flex-row"&gt;Row&lt;/div&gt;
+&lt;div class="flex flex-col"&gt;Column&lt;/div&gt;
+
+&lt;!-- Justify Content --&gt;
+&lt;div class="flex justify-start"&gt;Start&lt;/div&gt;
+&lt;div class="flex justify-center"&gt;Center&lt;/div&gt;
+&lt;div class="flex justify-end"&gt;End&lt;/div&gt;
+&lt;div class="flex justify-between"&gt;Space Between&lt;/div&gt;
+&lt;div class="flex justify-around"&gt;Space Around&lt;/div&gt;
+
+&lt;!-- Align Items --&gt;
+&lt;div class="flex items-start"&gt;Start&lt;/div&gt;
+&lt;div class="flex items-center"&gt;Center&lt;/div&gt;
+&lt;div class="flex items-end"&gt;End&lt;/div&gt;
+
+&lt;!-- Gap --&gt;
+&lt;div class="flex gap-4"&gt;
+    &lt;div&gt;Item 1&lt;/div&gt;
+    &lt;div&gt;Item 2&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+
+            <h2 id="grid">Grid</h2>
+            <p>CSS Grid di Tailwind memudahkan pembuatan layout yang kompleks.</p>
+
+            <div class="code-example">
+                <div class="code-header">Grid Layout</div>
+                <pre><code>&lt;!-- Basic Grid --&gt;
+&lt;div class="grid grid-cols-3 gap-4"&gt;
+    &lt;div&gt;1&lt;/div&gt;
+    &lt;div&gt;2&lt;/div&gt;
+    &lt;div&gt;3&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Responsive Grid --&gt;
+&lt;div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"&gt;
+    &lt;div&gt;Item 1&lt;/div&gt;
+    &lt;div&gt;Item 2&lt;/div&gt;
+    &lt;div&gt;Item 3&lt;/div&gt;
+    &lt;div&gt;Item 4&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Grid Span --&gt;
+&lt;div class="grid grid-cols-3 gap-4"&gt;
+    &lt;div class="col-span-2"&gt;Spans 2 columns&lt;/div&gt;
+    &lt;div&gt;1 column&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+
+            <h2 id="responsive">Responsive Design</h2>
+            <p>Tailwind menggunakan mobile-first approach dengan breakpoint prefixes.</p>
+
+            <div class="code-example">
+                <div class="code-header">Responsive Classes</div>
+                <pre><code>&lt;!-- Breakpoints: sm (640px), md (768px), lg (1024px), xl (1280px), 2xl (1536px) --&gt;
+
+&lt;!-- Responsive Text Size --&gt;
+&lt;h1 class="text-xl md:text-3xl lg:text-5xl"&gt;
+    Responsive Heading
+&lt;/h1&gt;
+
+&lt;!-- Responsive Layout --&gt;
+&lt;div class="flex flex-col md:flex-row"&gt;
+    &lt;div class="w-full md:w-1/2"&gt;Left&lt;/div&gt;
+    &lt;div class="w-full md:w-1/2"&gt;Right&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Hide/Show on Different Screens --&gt;
+&lt;div class="hidden md:block"&gt;Visible on medium screens and up&lt;/div&gt;
+&lt;div class="block md:hidden"&gt;Visible only on small screens&lt;/div&gt;</code></pre>
+            </div>
+
+            <h2 id="colors">Colors & Backgrounds</h2>
+            <p>Tailwind menyediakan palet warna yang lengkap dengan berbagai shades.</p>
+
+            <div class="code-example">
+                <div class="code-header">Colors</div>
+                <pre><code>&lt;!-- Background Colors --&gt;
+&lt;div class="bg-gray-100"&gt;Light Gray&lt;/div&gt;
+&lt;div class="bg-blue-500"&gt;Blue&lt;/div&gt;
+&lt;div class="bg-red-600"&gt;Red&lt;/div&gt;
+&lt;div class="bg-green-400"&gt;Green&lt;/div&gt;
+
+&lt;!-- Gradient Backgrounds --&gt;
+&lt;div class="bg-gradient-to-r from-blue-500 to-purple-600"&gt;
+    Gradient Background
+&lt;/div&gt;
+
+&lt;!-- Opacity --&gt;
+&lt;div class="bg-blue-500 bg-opacity-50"&gt;50% Opacity&lt;/div&gt;
+
+&lt;!-- Hover States --&gt;
+&lt;button class="bg-blue-500 hover:bg-blue-700 text-white"&gt;
+    Hover Me
+&lt;/button&gt;</code></pre>
+            </div>
+
+            <h2 id="components">Building Components</h2>
+            <p>Contoh membangun components umum dengan Tailwind CSS.</p>
+
+            <div class="code-example">
+                <div class="code-header">Button Component</div>
+                <pre><code>&lt;!-- Primary Button --&gt;
+&lt;button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"&gt;
+    Primary Button
+&lt;/button&gt;
+
+&lt;!-- Outline Button --&gt;
+&lt;button class="bg-transparent hover:bg-blue-500 text-blue-700 font-semibold hover:text-white py-2 px-4 border border-blue-500 hover:border-transparent rounded"&gt;
+    Outline Button
+&lt;/button&gt;
+
+&lt;!-- Disabled Button --&gt;
+&lt;button class="bg-blue-500 text-white font-bold py-2 px-4 rounded opacity-50 cursor-not-allowed" disabled&gt;
+    Disabled
+&lt;/button&gt;</code></pre>
+            </div>
+
+            <div class="code-example">
+                <div class="code-header">Card Component</div>
+                <pre><code>&lt;div class="max-w-sm rounded overflow-hidden shadow-lg bg-white"&gt;
+    &lt;img class="w-full" src="image.jpg" alt="Card image"&gt;
+    &lt;div class="px-6 py-4"&gt;
+        &lt;div class="font-bold text-xl mb-2"&gt;Card Title&lt;/div&gt;
+        &lt;p class="text-gray-700 text-base"&gt;
+            Card description goes here. This is a simple card component.
+        &lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="px-6 pt-4 pb-2"&gt;
+        &lt;span class="inline-block bg-gray-200 rounded-full px-3 py-1 text-sm font-semibold text-gray-700 mr-2 mb-2"&gt;
+            #tag1
+        &lt;/span&gt;
+        &lt;span class="inline-block bg-gray-200 rounded-full px-3 py-1 text-sm font-semibold text-gray-700 mr-2 mb-2"&gt;
+            #tag2
+        &lt;/span&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+
+            <div class="code-example">
+                <div class="code-header">Navbar Component</div>
+                <pre><code>&lt;nav class="bg-gray-800"&gt;
+    &lt;div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"&gt;
+        &lt;div class="flex items-center justify-between h-16"&gt;
+            &lt;div class="flex items-center"&gt;
+                &lt;div class="text-white font-bold text-xl"&gt;Logo&lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class="hidden md:block"&gt;
+                &lt;div class="ml-10 flex items-baseline space-x-4"&gt;
+                    &lt;a href="#" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium"&gt;Home&lt;/a&gt;
+                    &lt;a href="#" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium"&gt;About&lt;/a&gt;
+                    &lt;a href="#" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium"&gt;Contact&lt;/a&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/nav&gt;</code></pre>
+            </div>
+
+            <h2 id="customization">Customization</h2>
+            <p>Customize Tailwind dengan mengubah tailwind.config.js untuk menambahkan colors, spacing, dan lainnya.</p>
+
+            <div class="code-example">
+                <div class="code-header">tailwind.config.js</div>
+                <pre><code>module.exports = {
+  content: ["./src/**/*.{html,js}"],
+  theme: {
+    extend: {
+      colors: {
+        'brand': {
+          50: '#f0f9ff',
+          100: '#e0f2fe',
+          500: '#0ea5e9',
+          900: '#0c4a6e',
+        }
+      },
+      spacing: {
+        '128': '32rem',
+        '144': '36rem',
+      },
+      fontFamily: {
+        'sans': ['Inter', 'sans-serif'],
+      },
+      borderRadius: {
+        '4xl': '2rem',
+      }
+    },
+  },
+  plugins: [],
+}</code></pre>
+            </div>
+
+            <div class="note">
+                <strong>Tips:</strong> Gunakan @apply directive untuk membuat custom components, manfaatkan JIT mode untuk file size yang lebih kecil, dan gunakan Tailwind CSS IntelliSense extension di VS Code untuk autocomplete.
+            </div>
+
+            <div class="nav-buttons">
+                <a href="sql-tutorial.html">← Tutorial SQL</a>
+                <a href="angular-tutorial.html">Tutorial Angular →</a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 LearnCode. Tutorial Pemrograman untuk Semua.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial PHP - LearnCode</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">LearnCode</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="html-tutorial.html">HTML</a></li>
+                <li><a href="css-tutorial.html">CSS</a></li>
+                <li><a href="js-tutorial.html">JavaScript</a></li>
+                <li><a href="python-tutorial.html">Python</a></li>
+                <li><a href="php-tutorial.html">PHP</a></li>
+                <li><a href="react-tutorial.html">React</a></li>
+                <li><a href="editor.html" class="try-btn">Try Editor</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="tutorial-container">
+        <aside class="sidebar">
+            <h3>Tutorial PHP</h3>
+            <ul>
+                <li><a href="#intro" class="active">Pengenalan PHP</a></li>
+                <li><a href="#syntax">Sintaks</a></li>
+                <li><a href="#variables">Variabel</a></li>
+                <li><a href="#datatypes">Tipe Data</a></li>
+                <li><a href="#operators">Operator</a></li>
+                <li><a href="#conditions">Kondisi</a></li>
+                <li><a href="#loops">Loop</a></li>
+                <li><a href="#functions">Function</a></li>
+                <li><a href="#arrays">Array</a></li>
+                <li><a href="#forms">Form Handling</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <h1 id="intro">Tutorial PHP</h1>
+            <p>PHP (Hypertext Preprocessor) adalah bahasa scripting server-side yang populer untuk web development. PHP digunakan untuk membuat website dinamis dan aplikasi web.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh PHP</div>
+                <pre><code>&lt;?php
+echo "Halo Dunia!";
+?&gt;</code></pre>
+            </div>
+
+            <a href="php-editor.html" class="try-button">Coba PHP Editor →</a>
+
+            <h2 id="syntax">Sintaks PHP</h2>
+            <p>Script PHP dimulai dengan &lt;?php dan diakhiri dengan ?&gt;. PHP dapat disisipkan di mana saja dalam dokumen HTML.</p>
+
+            <div class="code-example">
+                <div class="code-header">Sintaks Dasar</div>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+
+&lt;h1&gt;Halaman PHP Saya&lt;/h1&gt;
+
+&lt;?php
+// Ini adalah komentar
+echo "Halo Dunia!";
+?&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+
+            <h2 id="variables">Variabel PHP</h2>
+            <p>Variabel di PHP dimulai dengan tanda $, diikuti dengan nama variabel. PHP adalah loosely typed language.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Variabel</div>
+                <pre><code>&lt;?php
+$nama = "John";
+$umur = 25;
+$harga = 19.99;
+
+echo $nama;
+echo "&lt;br&gt;";
+echo "Umur: " . $umur;
+
+// Variable scope
+$x = 5; // global scope
+
+function myTest() {
+    $y = 10; // local scope
+    global $x;
+    echo $x;
+}
+?&gt;</code></pre>
+            </div>
+
+            <h2 id="datatypes">Tipe Data PHP</h2>
+            <p>PHP mendukung berbagai tipe data: String, Integer, Float, Boolean, Array, Object, NULL, dan Resource.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Tipe Data</div>
+                <pre><code>&lt;?php
+$txt = "Halo Dunia!";    // String
+$x = 5985;               // Integer
+$y = 10.365;             // Float
+$z = true;               // Boolean
+$cars = array("Volvo","BMW","Toyota");  // Array
+
+var_dump($txt);  // Output: string(11) "Halo Dunia!"
+var_dump($x);    // Output: int(5985)
+?&gt;</code></pre>
+            </div>
+
+            <h2 id="operators">Operator PHP</h2>
+            <p>PHP mendukung operator aritmatika, assignment, comparison, increment/decrement, logical, dan string.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Operator</div>
+                <pre><code>&lt;?php
+// Operator Aritmatika
+$x = 10 + 5;   // 15
+$y = 10 - 5;   // 5
+$z = 10 * 5;   // 50
+$a = 10 / 5;   // 2
+
+// Operator Comparison
+var_dump(5 == "5");   // true (equal)
+var_dump(5 === "5");  // false (identical)
+var_dump(5 != 3);     // true
+
+// Operator Logical
+var_dump(true && false);  // false
+var_dump(true || false);  // true
+var_dump(!true);          // false
+
+// String concatenation
+$txt1 = "Halo";
+$txt2 = "Dunia";
+echo $txt1 . " " . $txt2;  // Halo Dunia
+?&gt;</code></pre>
+            </div>
+
+            <h2 id="conditions">Kondisi PHP</h2>
+            <p>PHP mendukung statement kondisional: if, else, elseif, dan switch.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh If-Else</div>
+                <pre><code>&lt;?php
+$t = date("H");
+
+if ($t < "10") {
+    echo "Selamat pagi!";
+} elseif ($t < "20") {
+    echo "Selamat siang!";
+} else {
+    echo "Selamat malam!";
+}
+
+// Switch statement
+$favcolor = "merah";
+
+switch ($favcolor) {
+    case "merah":
+        echo "Warna favorit Anda adalah merah!";
+        break;
+    case "biru":
+        echo "Warna favorit Anda adalah biru!";
+        break;
+    default:
+        echo "Warna favorit Anda bukan merah atau biru!";
+}
+?&gt;</code></pre>
+            </div>
+
+            <h2 id="loops">Loop PHP</h2>
+            <p>PHP mendukung beberapa jenis loop: while, do...while, for, dan foreach.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Loop</div>
+                <pre><code>&lt;?php
+// For loop
+for ($x = 0; $x <= 10; $x++) {
+    echo "Angka: $x &lt;br&gt;";
+}
+
+// While loop
+$x = 1;
+while($x <= 5) {
+    echo "Angka: $x &lt;br&gt;";
+    $x++;
+}
+
+// Foreach loop
+$colors = array("merah", "hijau", "biru");
+foreach ($colors as $value) {
+    echo "$value &lt;br&gt;";
+}
+?&gt;</code></pre>
+            </div>
+
+            <h2 id="functions">Function PHP</h2>
+            <p>Function adalah blok statement yang dapat digunakan berulang kali dalam program.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Function</div>
+                <pre><code>&lt;?php
+function sapa($nama) {
+    return "Halo " . $nama;
+}
+
+echo sapa("John");
+
+// Function dengan default parameter
+function setHeight($minheight = 50) {
+    echo "Tinggi adalah: $minheight &lt;br&gt;";
+}
+
+setHeight(350);
+setHeight();  // akan menggunakan default value 50
+
+// Function dengan return type
+function tambah(int $a, int $b): int {
+    return $a + $b;
+}
+
+echo tambah(5, 3);  // 8
+?&gt;</code></pre>
+            </div>
+
+            <h2 id="arrays">Array PHP</h2>
+            <p>Array adalah variabel yang dapat menyimpan banyak nilai. PHP mendukung indexed arrays, associative arrays, dan multidimensional arrays.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Array</div>
+                <pre><code>&lt;?php
+// Indexed array
+$cars = array("Volvo", "BMW", "Toyota");
+echo $cars[0];  // Volvo
+
+// Associative array
+$age = array("Peter"=&gt;"35", "Ben"=&gt;"37", "Joe"=&gt;"43");
+echo $age['Peter'];  // 35
+
+// Multidimensional array
+$cars = array(
+    array("Volvo",22,18),
+    array("BMW",15,13),
+    array("Toyota",5,2)
+);
+echo $cars[0][0];  // Volvo
+
+// Array functions
+$numbers = array(1, 2, 3, 4, 5);
+echo count($numbers);  // 5
+array_push($numbers, 6);  // Tambah elemen
+sort($numbers);  // Sort array
+?&gt;</code></pre>
+            </div>
+
+            <h2 id="forms">Form Handling PHP</h2>
+            <p>PHP dapat mengumpulkan data form menggunakan $_GET dan $_POST superglobals.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Form</div>
+                <pre><code>&lt;!-- form.html --&gt;
+&lt;form method="post" action="welcome.php"&gt;
+    Nama: &lt;input type="text" name="nama"&gt;&lt;br&gt;
+    Email: &lt;input type="text" name="email"&gt;&lt;br&gt;
+    &lt;input type="submit"&gt;
+&lt;/form&gt;
+
+&lt;!-- welcome.php --&gt;
+&lt;?php
+$nama = $_POST['nama'];
+$email = $_POST['email'];
+
+echo "Halo " . $nama . "!&lt;br&gt;";
+echo "Email Anda: " . $email;
+
+// Validasi
+if (empty($nama)) {
+    echo "Nama harus diisi";
+}
+
+// Sanitasi
+$nama = htmlspecialchars($nama);
+?&gt;</code></pre>
+            </div>
+
+            <div class="note">
+                <strong>Keamanan:</strong> Selalu validasi dan sanitasi input dari user untuk mencegah SQL injection dan XSS attacks. Gunakan prepared statements untuk database queries.
+            </div>
+
+            <div class="nav-buttons">
+                <a href="python-tutorial.html">← Tutorial Python</a>
+                <a href="react-tutorial.html">Tutorial React →</a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 LearnCode. Tutorial Pemrograman untuk Semua.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Editor - LearnCode</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="editor-container">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">LearnCode</div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="html-tutorial.html">HTML</a></li>
+                    <li><a href="css-tutorial.html">CSS</a></li>
+                    <li><a href="js-tutorial.html">JavaScript</a></li>
+                    <li><a href="python-tutorial.html">Python</a></li>
+                    <li><a href="php-tutorial.html">PHP</a></li>
+                    <li><a href="react-tutorial.html">React</a></li>
+                    <li><a href="editor.html" class="try-btn">Try Editor</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="editor-toolbar">
+            <button onclick="runCode()">▶ Jalankan Kode</button>
+            <button onclick="clearCode()">🗑️ Hapus</button>
+            <button onclick="loadExample()">📝 Contoh</button>
+        </div>
+
+        <div class="editor-layout">
+            <div class="editor-panel">
+                <div class="panel-header">Editor HTML</div>
+                <textarea id="code-editor" spellcheck="false"><!DOCTYPE html>
+<html>
+<head>
+    <title>Halaman Saya</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        h1 {
+            color: #04AA6D;
+        }
+        button {
+            background: #04AA6D;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Halo Dunia!</h1>
+    <p>Ini adalah editor interaktif. Edit kode dan klik "Jalankan Kode".</p>
+    <button onclick="alert('Tombol diklik!')">Klik Saya</button>
+    
+    <script>
+        console.log("JavaScript berjalan!");
+    </script>
+</body>
+</html></textarea>
+            </div>
+
+            <div class="editor-panel">
+                <div class="panel-header">Output</div>
+                <iframe id="output-frame"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="editor.js"></script>
+</body>
+</html>

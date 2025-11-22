@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial HTML - LearnCode</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">LearnCode</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="html-tutorial.html">HTML</a></li>
+                <li><a href="css-tutorial.html">CSS</a></li>
+                <li><a href="js-tutorial.html">JavaScript</a></li>
+                <li><a href="python-tutorial.html">Python</a></li>
+                <li><a href="php-tutorial.html">PHP</a></li>
+                <li><a href="react-tutorial.html">React</a></li>
+                <li><a href="editor.html" class="try-btn">Try Editor</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="tutorial-container">
+        <aside class="sidebar">
+            <h3>Tutorial HTML</h3>
+            <ul>
+                <li><a href="#intro" class="active">Pengenalan HTML</a></li>
+                <li><a href="#elements">Elemen HTML</a></li>
+                <li><a href="#attributes">Atribut HTML</a></li>
+                <li><a href="#headings">Heading</a></li>
+                <li><a href="#paragraphs">Paragraf</a></li>
+                <li><a href="#links">Link</a></li>
+                <li><a href="#images">Gambar</a></li>
+                <li><a href="#lists">List</a></li>
+                <li><a href="#tables">Tabel</a></li>
+                <li><a href="#forms">Form</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <h1 id="intro">Tutorial HTML</h1>
+            <p>HTML (HyperText Markup Language) adalah bahasa markup standar untuk membuat halaman web. HTML mendeskripsikan struktur halaman web menggunakan markup.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh HTML Sederhana</div>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Judul Halaman&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Ini adalah Heading&lt;/h1&gt;
+    &lt;p&gt;Ini adalah paragraf.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+            <a href="editor.html" class="try-button">Coba HTML Editor →</a>
+
+            <h2 id="elements">Elemen HTML</h2>
+            <p>Elemen HTML adalah komponen dari halaman HTML. Elemen HTML didefinisikan oleh tag pembuka, konten, dan tag penutup.</p>
+            
+            <div class="code-example">
+                <div class="code-header">Contoh Elemen</div>
+                <pre><code>&lt;tagname&gt;Konten di sini...&lt;/tagname&gt;
+
+&lt;h1&gt;Heading Pertama Saya&lt;/h1&gt;
+&lt;p&gt;Paragraf pertama saya.&lt;/p&gt;</code></pre>
+            </div>
+
+            <div class="note">
+                <strong>Catatan:</strong> Beberapa elemen HTML tidak memiliki konten (seperti &lt;br&gt;). Elemen ini disebut elemen kosong dan tidak memiliki tag penutup.
+            </div>
+
+            <h2 id="attributes">Atribut HTML</h2>
+            <p>Atribut memberikan informasi tambahan tentang elemen HTML. Atribut selalu ditentukan di tag pembuka dan biasanya berupa pasangan nama/nilai seperti: name="value"</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Atribut</div>
+                <pre><code>&lt;a href="https://www.example.com"&gt;Ini adalah link&lt;/a&gt;
+&lt;img src="gambar.jpg" alt="Deskripsi gambar" width="500"&gt;</code></pre>
+            </div>
+
+            <h2 id="headings">Heading HTML</h2>
+            <p>HTML memiliki 6 level heading, dari &lt;h1&gt; hingga &lt;h6&gt;. &lt;h1&gt; adalah yang terpenting dan &lt;h6&gt; adalah yang paling tidak penting.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Heading</div>
+                <pre><code>&lt;h1&gt;Heading 1&lt;/h1&gt;
+&lt;h2&gt;Heading 2&lt;/h2&gt;
+&lt;h3&gt;Heading 3&lt;/h3&gt;
+&lt;h4&gt;Heading 4&lt;/h4&gt;
+&lt;h5&gt;Heading 5&lt;/h5&gt;
+&lt;h6&gt;Heading 6&lt;/h6&gt;</code></pre>
+            </div>
+
+            <h2 id="paragraphs">Paragraf HTML</h2>
+            <p>Tag &lt;p&gt; mendefinisikan sebuah paragraf. Browser secara otomatis menambahkan spasi sebelum dan sesudah paragraf.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Paragraf</div>
+                <pre><code>&lt;p&gt;Ini adalah paragraf pertama.&lt;/p&gt;
+&lt;p&gt;Ini adalah paragraf kedua.&lt;/p&gt;</code></pre>
+            </div>
+
+            <h2 id="links">Link HTML</h2>
+            <p>Link HTML didefinisikan dengan tag &lt;a&gt;. Tujuan link ditentukan dalam atribut href.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Link</div>
+                <pre><code>&lt;a href="https://www.example.com"&gt;Kunjungi Example.com&lt;/a&gt;
+&lt;a href="halaman-lain.html"&gt;Halaman Lain&lt;/a&gt;
+&lt;a href="mailto:email@example.com"&gt;Kirim Email&lt;/a&gt;</code></pre>
+            </div>
+
+            <h2 id="images">Gambar HTML</h2>
+            <p>Tag &lt;img&gt; digunakan untuk menyisipkan gambar. Atribut src menentukan path ke gambar, dan alt memberikan teks alternatif.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Gambar</div>
+                <pre><code>&lt;img src="gambar.jpg" alt="Deskripsi gambar" width="300" height="200"&gt;</code></pre>
+            </div>
+
+            <h2 id="lists">List HTML</h2>
+            <p>HTML mendukung dua jenis list utama: ordered list (&lt;ol&gt;) dan unordered list (&lt;ul&gt;).</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh List</div>
+                <pre><code>&lt;!-- Unordered List --&gt;
+&lt;ul&gt;
+    &lt;li&gt;Item 1&lt;/li&gt;
+    &lt;li&gt;Item 2&lt;/li&gt;
+    &lt;li&gt;Item 3&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- Ordered List --&gt;
+&lt;ol&gt;
+    &lt;li&gt;Langkah pertama&lt;/li&gt;
+    &lt;li&gt;Langkah kedua&lt;/li&gt;
+    &lt;li&gt;Langkah ketiga&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+            </div>
+
+            <h2 id="tables">Tabel HTML</h2>
+            <p>Tabel HTML didefinisikan dengan tag &lt;table&gt;. Baris tabel dengan &lt;tr&gt;, header dengan &lt;th&gt;, dan data dengan &lt;td&gt;.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Tabel</div>
+                <pre><code>&lt;table border="1"&gt;
+    &lt;tr&gt;
+        &lt;th&gt;Nama&lt;/th&gt;
+        &lt;th&gt;Umur&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;John&lt;/td&gt;
+        &lt;td&gt;25&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;Jane&lt;/td&gt;
+        &lt;td&gt;30&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+            </div>
+
+            <h2 id="forms">Form HTML</h2>
+            <p>Form HTML digunakan untuk mengumpulkan input dari pengguna. Form didefinisikan dengan tag &lt;form&gt;.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Form</div>
+                <pre><code>&lt;form action="/submit" method="post"&gt;
+    &lt;label for="nama"&gt;Nama:&lt;/label&gt;
+    &lt;input type="text" id="nama" name="nama"&gt;&lt;br&gt;&lt;br&gt;
+    
+    &lt;label for="email"&gt;Email:&lt;/label&gt;
+    &lt;input type="email" id="email" name="email"&gt;&lt;br&gt;&lt;br&gt;
+    
+    &lt;input type="submit" value="Kirim"&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+
+            <div class="nav-buttons">
+                <a href="index.html">← Home</a>
+                <a href="css-tutorial.html">Tutorial CSS →</a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 LearnCode. Tutorial Pemrograman untuk Semua.</p>
+    </footer>
+</body>
+</html>

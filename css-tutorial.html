@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial CSS - LearnCode</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">LearnCode</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="html-tutorial.html">HTML</a></li>
+                <li><a href="css-tutorial.html">CSS</a></li>
+                <li><a href="js-tutorial.html">JavaScript</a></li>
+                <li><a href="python-tutorial.html">Python</a></li>
+                <li><a href="php-tutorial.html">PHP</a></li>
+                <li><a href="react-tutorial.html">React</a></li>
+                <li><a href="editor.html" class="try-btn">Try Editor</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="tutorial-container">
+        <aside class="sidebar">
+            <h3>Tutorial CSS</h3>
+            <ul>
+                <li><a href="#intro" class="active">Pengenalan CSS</a></li>
+                <li><a href="#syntax">Sintaks CSS</a></li>
+                <li><a href="#selectors">Selector</a></li>
+                <li><a href="#colors">Warna</a></li>
+                <li><a href="#backgrounds">Background</a></li>
+                <li><a href="#borders">Border</a></li>
+                <li><a href="#margins">Margin & Padding</a></li>
+                <li><a href="#text">Text</a></li>
+                <li><a href="#fonts">Font</a></li>
+                <li><a href="#flexbox">Flexbox</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <h1 id="intro">Tutorial CSS</h1>
+            <p>CSS (Cascading Style Sheets) adalah bahasa yang digunakan untuk mendeskripsikan presentasi dokumen HTML. CSS menjelaskan bagaimana elemen HTML harus ditampilkan.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh CSS</div>
+                <pre><code>body {
+    background-color: lightblue;
+}
+
+h1 {
+    color: white;
+    text-align: center;
+}</code></pre>
+            </div>
+            <a href="editor.html" class="try-button">Coba CSS Editor →</a>
+
+            <h2 id="syntax">Sintaks CSS</h2>
+            <p>Aturan CSS terdiri dari selector dan blok deklarasi. Selector menunjuk ke elemen HTML yang ingin Anda style. Blok deklarasi berisi satu atau lebih deklarasi yang dipisahkan oleh titik koma.</p>
+
+            <div class="code-example">
+                <div class="code-header">Sintaks CSS</div>
+                <pre><code>selector {
+    property: value;
+    property: value;
+}
+
+p {
+    color: red;
+    font-size: 16px;
+}</code></pre>
+            </div>
+
+            <h2 id="selectors">Selector CSS</h2>
+            <p>Selector CSS digunakan untuk "menemukan" (atau memilih) elemen HTML yang ingin Anda style.</p>
+
+            <div class="code-example">
+                <div class="code-header">Jenis-jenis Selector</div>
+                <pre><code>/* Element Selector */
+p {
+    color: blue;
+}
+
+/* ID Selector */
+#header {
+    background-color: gray;
+}
+
+/* Class Selector */
+.highlight {
+    background-color: yellow;
+}
+
+/* Universal Selector */
+* {
+    margin: 0;
+    padding: 0;
+}</code></pre>
+            </div>
+
+            <h2 id="colors">Warna CSS</h2>
+            <p>Warna di CSS dapat ditentukan menggunakan nama warna, nilai RGB, nilai HEX, nilai HSL, atau nilai RGBA/HSLA.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Warna</div>
+                <pre><code>h1 {
+    color: red;
+}
+
+p {
+    color: #FF5733;
+}
+
+div {
+    color: rgb(255, 87, 51);
+}
+
+span {
+    color: rgba(255, 87, 51, 0.5);
+}</code></pre>
+            </div>
+
+            <h2 id="backgrounds">Background CSS</h2>
+            <p>Properti background CSS digunakan untuk menambahkan efek background pada elemen.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Background</div>
+                <pre><code>body {
+    background-color: lightblue;
+}
+
+div {
+    background-image: url('background.jpg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}</code></pre>
+            </div>
+
+            <h2 id="borders">Border CSS</h2>
+            <p>Properti border CSS memungkinkan Anda menentukan style, width, dan color dari border elemen.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Border</div>
+                <pre><code>p {
+    border: 2px solid red;
+}
+
+div {
+    border-width: 5px;
+    border-style: dashed;
+    border-color: blue;
+    border-radius: 10px;
+}</code></pre>
+            </div>
+
+            <h2 id="margins">Margin dan Padding</h2>
+            <p>Margin digunakan untuk membuat ruang di sekitar elemen, di luar border. Padding digunakan untuk membuat ruang di sekitar konten elemen, di dalam border.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Margin & Padding</div>
+                <pre><code>div {
+    margin: 20px;
+    padding: 15px;
+}
+
+p {
+    margin-top: 10px;
+    margin-right: 20px;
+    margin-bottom: 10px;
+    margin-left: 20px;
+    padding: 10px 20px;
+}</code></pre>
+            </div>
+
+            <h2 id="text">Text CSS</h2>
+            <p>CSS memiliki banyak properti untuk memformat text.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Text</div>
+                <pre><code>h1 {
+    text-align: center;
+    text-decoration: underline;
+    text-transform: uppercase;
+}
+
+p {
+    text-indent: 50px;
+    line-height: 1.6;
+    letter-spacing: 2px;
+}</code></pre>
+            </div>
+
+            <h2 id="fonts">Font CSS</h2>
+            <p>Properti font CSS mendefinisikan font family, boldness, size, dan style dari text.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Font</div>
+                <pre><code>body {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+}
+
+h1 {
+    font-weight: bold;
+    font-style: italic;
+    font-size: 32px;
+}</code></pre>
+            </div>
+
+            <h2 id="flexbox">Flexbox CSS</h2>
+            <p>Flexbox adalah layout mode yang memudahkan desain struktur layout yang fleksibel dan responsif tanpa menggunakan float atau positioning.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Flexbox</div>
+                <pre><code>.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.item {
+    flex: 1;
+    padding: 20px;
+}</code></pre>
+            </div>
+
+            <div class="note">
+                <strong>Tips:</strong> Gunakan Flexbox untuk membuat layout yang responsif dan mudah diatur. Flexbox sangat berguna untuk alignment dan distribusi ruang.
+            </div>
+
+            <div class="nav-buttons">
+                <a href="html-tutorial.html">← Tutorial HTML</a>
+                <a href="js-tutorial.html">Tutorial JavaScript →</a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 LearnCode. Tutorial Pemrograman untuk Semua.</p>
+    </footer>
+</body>
+</html>

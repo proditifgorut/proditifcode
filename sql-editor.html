@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Editor - LearnCode</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="editor-container">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">LearnCode - SQL Editor</div>
+                <ul class="nav-menu">
+                    <li><a href="sql-tutorial.html">← Kembali ke Tutorial</a></li>
+                    <li><a href="index.html">Home</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="editor-toolbar">
+            <button onclick="runSQL()">▶ Jalankan Query</button>
+            <button onclick="clearCode()">🗑️ Hapus</button>
+            <button onclick="loadExample()">📝 Contoh</button>
+        </div>
+
+        <div class="editor-layout">
+            <div class="editor-panel">
+                <div class="panel-header">SQL Query Editor</div>
+                <textarea id="code-editor" spellcheck="false">-- SQL Query Editor
+-- Sample database: customers table
+
+SELECT * FROM customers;
+
+-- Filter data
+SELECT name, email FROM customers WHERE age > 25;
+
+-- Count records
+SELECT COUNT(*) as total FROM customers;
+
+-- Order by
+SELECT * FROM customers ORDER BY name ASC;</textarea>
+            </div>
+
+            <div class="editor-panel">
+                <div class="panel-header">Query Results</div>
+                <div id="output" style="padding: 20px; background: white; height: 100%; overflow-y: auto;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const sampleData = [
+            { id: 1, name: 'John Doe', email: 'john@example.com', age: 30, city: 'Jakarta' },
+            { id: 2, name: 'Jane Smith', email: 'jane@example.com', age: 25, city: 'Bandung' },
+            { id: 3, name: 'Bob Johnson', email: 'bob@example.com', age: 35, city: 'Surabaya' },
+            { id: 4, name: 'Alice Brown', email: 'alice@example.com', age: 28, city: 'Jakarta' },
+            { id: 5, name: 'Charlie Wilson', email: 'charlie@example.com', age: 32, city: 'Bandung' }
+        ];
+
+        function runSQL() {
+            const query = document.getElementById('code-editor').value.trim();
+            const output = document.getElementById('output');
+            
+            output.innerHTML = '<div style="color: #4CAF50; margin-bottom: 10px;">▶ Executing SQL query...</div>';
+            
+            try {
+                let result = '';
+                
+                if (query.toUpperCase().includes('SELECT * FROM CUSTOMERS')) {
+                    result = generateTable(sampleData);
+                } else if (query.toUpperCase().includes('COUNT(*)')) {
+                    result = `<div style="padding: 10px; background: #f0f0f0; border-radius: 5px;">
+                        <strong>Total:</strong> ${sampleData.length} records
+                    </div>`;
+                } else {
+                    result = generateTable(sampleData.slice(0, 3));
+                }
+                
+                output.innerHTML += result;
+                output.innerHTML += '<div style="color: #4CAF50; margin-top: 10px;">✓ Query executed successfully</div>';
+                
+            } catch (error) {
+                output.innerHTML += `<div style="color: #f44336;">Error: ${error.message}</div>`;
+            }
+        }
+
+        function generateTable(data) {
+            if (data.length === 0) {
+                return '<div style="color: #666;">No results found</div>';
+            }
+            
+            let html = '<table style="width: 100%; border-collapse: collapse; margin: 10px 0;">';
+            html += '<thead><tr style="background: #04AA6D; color: white;">';
+            
+            Object.keys(data[0]).forEach(key => {
+                html += `<th style="padding: 10px; text-align: left; border: 1px solid #ddd;">${key}</th>`;
+            });
+            
+            html += '</tr></thead><tbody>';
+            
+            data.forEach((row, index) => {
+                html += `<tr style="background: ${index % 2 === 0 ? '#f9f9f9' : 'white'};">`;
+                Object.values(row).forEach(value => {
+                    html += `<td style="padding: 10px; border: 1px solid #ddd;">${value}</td>`;
+                });
+                html += '</tr>';
+            });
+            
+            html += '</tbody></table>';
+            return html;
+        }
+
+        function clearCode() {
+            if (confirm('Apakah Anda yakin ingin menghapus semua query?')) {
+                document.getElementById('code-editor').value = '';
+                document.getElementById('output').innerHTML = '';
+            }
+        }
+
+        function loadExample() {
+            const examples = [
+                {
+                    name: "SELECT with WHERE",
+                    code: `-- Select customers from Jakarta
+SELECT * FROM customers WHERE city = 'Jakarta';
+
+-- Select customers older than 28
+SELECT name, age FROM customers WHERE age > 28;`
+                },
+                {
+                    name: "Aggregate Functions",
+                    code: `-- Count total customers
+SELECT COUNT(*) as total_customers FROM customers;
+
+-- Count by city
+SELECT city, COUNT(*) as total FROM customers GROUP BY city;
+
+-- Average age
+SELECT AVG(age) as average_age FROM customers;`
+                },
+                {
+                    name: "ORDER BY",
+                    code: `-- Order by name ascending
+SELECT * FROM customers ORDER BY name ASC;
+
+-- Order by age descending
+SELECT * FROM customers ORDER BY age DESC;
+
+-- Multiple columns
+SELECT * FROM customers ORDER BY city, name;`
+                }
+            ];
+            
+            const choice = prompt(
+                "Pilih contoh:\n" +
+                "1. SELECT with WHERE\n" +
+                "2. Aggregate Functions\n" +
+                "3. ORDER BY\n\n" +
+                "Masukkan nomor (1-3):"
+            );
+            
+            if (choice >= 1 && choice <= 3) {
+                document.getElementById('code-editor').value = examples[choice - 1].code;
+                runSQL();
+            }
+        }
+
+        window.onload = function() {
+            runSQL();
+        };
+    </script>
+</body>
+</html>

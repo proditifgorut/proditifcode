@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Editor - LearnCode</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="editor-container">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">LearnCode - Python Editor</div>
+                <ul class="nav-menu">
+                    <li><a href="python-tutorial.html">← Kembali ke Tutorial</a></li>
+                    <li><a href="index.html">Home</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="editor-toolbar">
+            <button onclick="runPython()">▶ Jalankan Kode</button>
+            <button onclick="clearCode()">🗑️ Hapus</button>
+            <button onclick="loadPythonExample()">📝 Contoh</button>
+        </div>
+
+        <div class="editor-layout">
+            <div class="editor-panel">
+                <div class="panel-header">Python Code Editor</div>
+                <textarea id="code-editor" spellcheck="false"># Python Code Editor
+# Catatan: Ini adalah simulasi Python editor
+# Untuk menjalankan Python sebenarnya, gunakan Python interpreter
+
+print("Halo dari Python!")
+
+# Variabel
+nama = "John"
+umur = 30
+print(f"Nama: {nama}, Umur: {umur}")
+
+# List
+buah = ["Apel", "Jeruk", "Mangga"]
+for item in buah:
+    print(item)
+
+# Function
+def sapa(nama):
+    return f"Halo, {nama}!"
+
+print(sapa("Dunia"))</textarea>
+            </div>
+
+            <div class="editor-panel">
+                <div class="panel-header">Output</div>
+                <div id="output" style="padding: 20px; background: #1e1e1e; color: #d4d4d4; font-family: 'Courier New', monospace; height: 100%; overflow-y: auto;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function runPython() {
+            const code = document.getElementById('code-editor').value;
+            const output = document.getElementById('output');
+            
+            output.innerHTML = '<div style="color: #4CAF50; margin-bottom: 10px;">▶ Menjalankan kode Python...</div>';
+            
+            // Simulasi output Python
+            const lines = code.split('\n');
+            let result = '';
+            
+            lines.forEach(line => {
+                if (line.trim().startsWith('print(')) {
+                    const match = line.match(/print\((.*)\)/);
+                    if (match) {
+                        try {
+                            const content = match[1].replace(/f"/g, '`').replace(/"/g, '');
+                            result += content + '\n';
+                        } catch (e) {
+                            result += line + '\n';
+                        }
+                    }
+                }
+            });
+            
+            if (result) {
+                output.innerHTML += '<pre style="margin: 0;">' + result + '</pre>';
+            } else {
+                output.innerHTML += '<div style="color: #FFC107;">Tidak ada output. Gunakan print() untuk menampilkan hasil.</div>';
+            }
+            
+            output.innerHTML += '<div style="color: #4CAF50; margin-top: 10px;">✓ Selesai</div>';
+        }
+
+        function clearCode() {
+            if (confirm('Apakah Anda yakin ingin menghapus semua kode?')) {
+                document.getElementById('code-editor').value = '';
+                document.getElementById('output').innerHTML = '';
+            }
+        }
+
+        function loadPythonExample() {
+            const examples = [
+                {
+                    name: "Calculator",
+                    code: `# Simple Calculator
+def tambah(a, b):
+    return a + b
+
+def kurang(a, b):
+    return a - b
+
+def kali(a, b):
+    return a * b
+
+def bagi(a, b):
+    return a / b if b != 0 else "Error: Tidak bisa dibagi 0"
+
+# Test calculator
+print("=== Calculator ===")
+print(f"10 + 5 = {tambah(10, 5)}")
+print(f"10 - 5 = {kurang(10, 5)}")
+print(f"10 * 5 = {kali(10, 5)}")
+print(f"10 / 5 = {bagi(10, 5)}")`
+                },
+                {
+                    name: "List Operations",
+                    code: `# List Operations
+numbers = [1, 2, 3, 4, 5]
+
+print("Original list:", numbers)
+print("Length:", len(numbers))
+print("Sum:", sum(numbers))
+print("Max:", max(numbers))
+print("Min:", min(numbers))
+
+# List comprehension
+squares = [x**2 for x in numbers]
+print("Squares:", squares)
+
+# Filter even numbers
+evens = [x for x in numbers if x % 2 == 0]
+print("Even numbers:", evens)`
+                },
+                {
+                    name: "Dictionary",
+                    code: `# Dictionary Example
+person = {
+    "nama": "John Doe",
+    "umur": 30,
+    "kota": "Jakarta",
+    "hobi": ["coding", "reading", "gaming"]
+}
+
+print("=== Person Info ===")
+print(f"Nama: {person['nama']}")
+print(f"Umur: {person['umur']}")
+print(f"Kota: {person['kota']}")
+print(f"Hobi: {', '.join(person['hobi'])}")
+
+# Loop through dictionary
+print("\\n=== All Data ===")
+for key, value in person.items():
+    print(f"{key}: {value}")`
+                }
+            ];
+            
+            const choice = prompt(
+                "Pilih contoh:\n" +
+                "1. Calculator\n" +
+                "2. List Operations\n" +
+                "3. Dictionary\n\n" +
+                "Masukkan nomor (1-3):"
+            );
+            
+            if (choice >= 1 && choice <= 3) {
+                document.getElementById('code-editor').value = examples[choice - 1].code;
+                runPython();
+            }
+        }
+
+        // Auto-run on load
+        window.onload = function() {
+            runPython();
+        };
+    </script>
+</body>
+</html>

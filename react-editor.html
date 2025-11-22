@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Editor - LearnCode</title>
+    <link rel="stylesheet" href="styles.css">
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <div class="editor-container">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">LearnCode - React Editor</div>
+                <ul class="nav-menu">
+                    <li><a href="react-tutorial.html">← Kembali ke Tutorial</a></li>
+                    <li><a href="index.html">Home</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="editor-toolbar">
+            <button onclick="runReact()">▶ Jalankan Kode</button>
+            <button onclick="clearCode()">🗑️ Hapus</button>
+            <button onclick="loadReactExample()">📝 Contoh</button>
+        </div>
+
+        <div class="editor-layout">
+            <div class="editor-panel">
+                <div class="panel-header">React JSX Editor</div>
+                <textarea id="code-editor" spellcheck="false">function App() {
+  const [count, setCount] = React.useState(0);
+
+  return (
+    &lt;div style={{ padding: '20px', fontFamily: 'Arial' }}&gt;
+      &lt;h1&gt;React Counter App&lt;/h1&gt;
+      &lt;p&gt;Count: {count}&lt;/p&gt;
+      &lt;button 
+        onClick={() => setCount(count + 1)}
+        style={{
+          padding: '10px 20px',
+          margin: '5px',
+          background: '#04AA6D',
+          color: 'white',
+          border: 'none',
+          borderRadius: '5px',
+          cursor: 'pointer'
+        }}
+      &gt;
+        Tambah
+      &lt;/button&gt;
+      &lt;button 
+        onClick={() => setCount(count - 1)}
+        style={{
+          padding: '10px 20px',
+          margin: '5px',
+          background: '#f44336',
+          color: 'white',
+          border: 'none',
+          borderRadius: '5px',
+          cursor: 'pointer'
+        }}
+      &gt;
+        Kurang
+      &lt;/button&gt;
+      &lt;button 
+        onClick={() => setCount(0)}
+        style={{
+          padding: '10px 20px',
+          margin: '5px',
+          background: '#666',
+          color: 'white',
+          border: 'none',
+          borderRadius: '5px',
+          cursor: 'pointer'
+        }}
+      &gt;
+        Reset
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</textarea>
+            </div>
+
+            <div class="editor-panel">
+                <div class="panel-header">Output</div>
+                <div id="react-output" style="padding: 20px; background: white; height: 100%; overflow-y: auto;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function runReact() {
+            const code = document.getElementById('code-editor').value;
+            const output = document.getElementById('react-output');
+            
+            try {
+                const transformedCode = Babel.transform(code, { presets: ['react'] }).code;
+                
+                output.innerHTML = '';
+                const root = ReactDOM.createRoot(output);
+                
+                eval(transformedCode);
+                root.render(React.createElement(App));
+                
+            } catch (error) {
+                output.innerHTML = `<div style="color: red; padding: 20px;">
+                    <h3>Error:</h3>
+                    <pre>${error.message}</pre>
+                </div>`;
+            }
+        }
+
+        function clearCode() {
+            if (confirm('Apakah Anda yakin ingin menghapus semua kode?')) {
+                document.getElementById('code-editor').value = '';
+                document.getElementById('react-output').innerHTML = '';
+            }
+        }
+
+        function loadReactExample() {
+            const examples = [
+                {
+                    name: "Todo List",
+                    code: `function App() {
+  const [todos, setTodos] = React.useState(['Belajar React', 'Build Project']);
+  const [input, setInput] = React.useState('');
+
+  const addTodo = () => {
+    if (input.trim()) {
+      setTodos([...todos, input]);
+      setInput('');
+    }
+  };
+
+  return (
+    &lt;div style={{ padding: '20px', fontFamily: 'Arial' }}&gt;
+      &lt;h1&gt;Todo List&lt;/h1&gt;
+      &lt;div&gt;
+        &lt;input 
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          placeholder="Add todo..."
+          style={{ padding: '10px', marginRight: '10px' }}
+        /&gt;
+        &lt;button onClick={addTodo} style={{
+          padding: '10px 20px',
+          background: '#04AA6D',
+          color: 'white',
+          border: 'none',
+          borderRadius: '5px',
+          cursor: 'pointer'
+        }}&gt;Add&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;ul&gt;
+        {todos.map((todo, index) => (
+          &lt;li key={index} style={{ margin: '10px 0' }}&gt;{todo}&lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  );
+}`
+                },
+                {
+                    name: "Form",
+                    code: `function App() {
+  const [formData, setFormData] = React.useState({
+    name: '',
+    email: ''
+  });
+  const [submitted, setSubmitted] = React.useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSubmitted(true);
+  };
+
+  return (
+    &lt;div style={{ padding: '20px', fontFamily: 'Arial' }}&gt;
+      &lt;h1&gt;Form Example&lt;/h1&gt;
+      {!submitted ? (
+        &lt;form onSubmit={handleSubmit}&gt;
+          &lt;div style={{ marginBottom: '10px' }}&gt;
+            &lt;input 
+              type="text"
+              placeholder="Name"
+              value={formData.name}
+              onChange={(e) => setFormData({...formData, name: e.target.value})}
+              style={{ padding: '10px', width: '200px' }}
+            /&gt;
+          &lt;/div&gt;
+          &lt;div style={{ marginBottom: '10px' }}&gt;
+            &lt;input 
+              type="email"
+              placeholder="Email"
+              value={formData.email}
+              onChange={(e) => setFormData({...formData, email: e.target.value})}
+              style={{ padding: '10px', width: '200px' }}
+            /&gt;
+          &lt;/div&gt;
+          &lt;button type="submit" style={{
+            padding: '10px 20px',
+            background: '#04AA6D',
+            color: 'white',
+            border: 'none',
+            borderRadius: '5px',
+            cursor: 'pointer'
+          }}&gt;Submit&lt;/button&gt;
+        &lt;/form&gt;
+      ) : (
+        &lt;div&gt;
+          &lt;h2&gt;Submitted!&lt;/h2&gt;
+          &lt;p&gt;Name: {formData.name}&lt;/p&gt;
+          &lt;p&gt;Email: {formData.email}&lt;/p&gt;
+          &lt;button onClick={() => setSubmitted(false)} style={{
+            padding: '10px 20px',
+            background: '#666',
+            color: 'white',
+            border: 'none',
+            borderRadius: '5px',
+            cursor: 'pointer'
+          }}&gt;Reset&lt;/button&gt;
+        &lt;/div&gt;
+      )}
+    &lt;/div&gt;
+  );
+}`
+                }
+            ];
+            
+            const choice = prompt(
+                "Pilih contoh:\n" +
+                "1. Todo List\n" +
+                "2. Form\n\n" +
+                "Masukkan nomor (1-2):"
+            );
+            
+            if (choice >= 1 && choice <= 2) {
+                document.getElementById('code-editor').value = examples[choice - 1].code;
+                runReact();
+            }
+        }
+
+        window.onload = function() {
+            runReact();
+        };
+    </script>
+</body>
+</html>

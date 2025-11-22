@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Chakra UI - LearnCode</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">LearnCode</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="html-tutorial.html">HTML</a></li>
+                <li><a href="css-tutorial.html">CSS</a></li>
+                <li><a href="js-tutorial.html">JavaScript</a></li>
+                <li><a href="python-tutorial.html">Python</a></li>
+                <li><a href="php-tutorial.html">PHP</a></li>
+                <li><a href="react-tutorial.html">React</a></li>
+                <li><a href="typescript-tutorial.html">TypeScript</a></li>
+                <li><a href="java-tutorial.html">Java</a></li>
+                <li><a href="cpp-tutorial.html">C++</a></li>
+                <li><a href="sql-tutorial.html">SQL</a></li>
+                <li><a href="tailwind-tutorial.html">Tailwind</a></li>
+                <li><a href="angular-tutorial.html">Angular</a></li>
+                <li><a href="chakra-tutorial.html">Chakra UI</a></li>
+                <li><a href="shadcn-tutorial.html">Shadcn UI</a></li>
+                <li><a href="editor.html" class="try-btn">Try Editor</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="tutorial-container">
+        <aside class="sidebar">
+            <h3>Tutorial Chakra UI</h3>
+            <ul>
+                <li><a href="#intro" class="active">Pengenalan</a></li>
+                <li><a href="#install">Installation</a></li>
+                <li><a href="#components">Components</a></li>
+                <li><a href="#layout">Layout</a></li>
+                <li><a href="#forms">Forms</a></li>
+                <li><a href="#theme">Theming</a></li>
+                <li><a href="#responsive">Responsive</a></li>
+                <li><a href="#hooks">Hooks</a></li>
+                <li><a href="#icons">Icons</a></li>
+                <li><a href="#examples">Examples</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <h1 id="intro">Tutorial Chakra UI</h1>
+            <p>Chakra UI adalah component library untuk React yang menyediakan accessible, reusable, dan composable components untuk membangun aplikasi dengan cepat.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Chakra UI</div>
+                <pre><code>import { Button, Box } from '@chakra-ui/react';
+
+function App() {
+  return (
+    &lt;Box p={4}&gt;
+      &lt;Button colorScheme="blue"&gt;Click Me&lt;/Button&gt;
+    &lt;/Box&gt;
+  );
+}</code></pre>
+            </div>
+
+            <h2 id="install">Installation</h2>
+            <p>Install Chakra UI di React project Anda.</p>
+
+            <div class="code-example">
+                <div class="code-header">Install Chakra UI</div>
+                <pre><code>// Install Chakra UI
+npm i @chakra-ui/react @emotion/react @emotion/styled framer-motion
+
+// Setup Provider
+import { ChakraProvider } from '@chakra-ui/react'
+
+function App() {
+  return (
+    &lt;ChakraProvider&gt;
+      &lt;YourApp /&gt;
+    &lt;/ChakraProvider&gt;
+  )
+}</code></pre>
+            </div>
+
+            <h2 id="components">Basic Components</h2>
+            <p>Chakra UI menyediakan berbagai components yang siap pakai.</p>
+
+            <div class="code-example">
+                <div class="code-header">Button Component</div>
+                <pre><code>import { Button, ButtonGroup } from '@chakra-ui/react'
+
+function ButtonExample() {
+  return (
+    &lt;&gt;
+      &lt;Button colorScheme="blue"&gt;Button&lt;/Button&gt;
+      &lt;Button colorScheme="green" size="lg"&gt;Large Button&lt;/Button&gt;
+      &lt;Button colorScheme="red" variant="outline"&gt;Outline&lt;/Button&gt;
+      &lt;Button isLoading loadingText="Loading"&gt;Submit&lt;/Button&gt;
+      &lt;Button isDisabled&gt;Disabled&lt;/Button&gt;
+      
+      &lt;ButtonGroup spacing={4}&gt;
+        &lt;Button&gt;Save&lt;/Button&gt;
+        &lt;Button&gt;Cancel&lt;/Button&gt;
+      &lt;/ButtonGroup&gt;
+    &lt;/&gt;
+  )
+}</code></pre>
+            </div>
+
+            <div class="code-example">
+                <div class="code-header">Text & Heading</div>
+                <pre><code>import { Heading, Text } from '@chakra-ui/react'
+
+function TextExample() {
+  return (
+    &lt;&gt;
+      &lt;Heading as="h1" size="2xl"&gt;Heading 1&lt;/Heading&gt;
+      &lt;Heading as="h2" size="xl"&gt;Heading 2&lt;/Heading&gt;
+      
+      &lt;Text fontSize="xl"&gt;Large text&lt;/Text&gt;
+      &lt;Text color="gray.500"&gt;Gray text&lt;/Text&gt;
+      &lt;Text fontWeight="bold"&gt;Bold text&lt;/Text&gt;
+      &lt;Text as="i"&gt;Italic text&lt;/Text&gt;
+    &lt;/&gt;
+  )
+}</code></pre>
+            </div>
+
+            <h2 id="layout">Layout Components</h2>
+            <p>Chakra UI menyediakan layout components untuk mengatur struktur halaman.</p>
+
+            <div class="code-example">
+                <div class="code-header">Box, Flex, Grid</div>
+                <pre><code>import { Box, Flex, Grid, GridItem } from '@chakra-ui/react'
+
+function LayoutExample() {
+  return (
+    &lt;&gt;
+      {/* Box - basic building block */}
+      &lt;Box bg="blue.500" w="100%" p={4} color="white"&gt;
+        This is a Box
+      &lt;/Box&gt;
+
+      {/* Flex - flexbox layout */}
+      &lt;Flex justify="space-between" align="center"&gt;
+        &lt;Box&gt;Left&lt;/Box&gt;
+        &lt;Box&gt;Center&lt;/Box&gt;
+        &lt;Box&gt;Right&lt;/Box&gt;
+      &lt;/Flex&gt;
+
+      {/* Grid - grid layout */}
+      &lt;Grid templateColumns="repeat(3, 1fr)" gap={6}&gt;
+        &lt;GridItem&gt;Item 1&lt;/GridItem&gt;
+        &lt;GridItem&gt;Item 2&lt;/GridItem&gt;
+        &lt;GridItem&gt;Item 3&lt;/GridItem&gt;
+      &lt;/Grid&gt;
+
+      {/* Stack - vertical/horizontal stack */}
+      &lt;VStack spacing={4}&gt;
+        &lt;Box&gt;Item 1&lt;/Box&gt;
+        &lt;Box&gt;Item 2&lt;/Box&gt;
+      &lt;/VStack&gt;
+    &lt;/&gt;
+  )
+}</code></pre>
+            </div>
+
+            <div class="code-example">
+                <div class="code-header">Container & Center</div>
+                <pre><code>import { Container, Center } from '@chakra-ui/react'
+
+function ContainerExample() {
+  return (
+    &lt;&gt;
+      &lt;Container maxW="container.xl"&gt;
+        Responsive container
+      &lt;/Container&gt;
+
+      &lt;Center h="100vh"&gt;
+        Centered content
+      &lt;/Center&gt;
+    &lt;/&gt;
+  )
+}</code></pre>
+            </div>
+
+            <h2 id="forms">Form Components</h2>
+            <p>Chakra UI menyediakan form components yang accessible dan mudah digunakan.</p>
+
+            <div class="code-example">
+                <div class="code-header">Input & Form Control</div>
+                <pre><code>import { 
+  FormControl, 
+  FormLabel, 
+  Input, 
+  FormHelperText,
+  FormErrorMessage 
+} from '@chakra-ui/react'
+
+function FormExample() {
+  const [input, setInput] = useState('')
+  const isError = input === ''
+
+  return (
+    &lt;FormControl isInvalid={isError}&gt;
+      &lt;FormLabel&gt;Email&lt;/FormLabel&gt;
+      &lt;Input 
+        type="email" 
+        value={input}
+        onChange={(e) => setInput(e.target.value)}
+      /&gt;
+      {!isError ? (
+        &lt;FormHelperText&gt;
+          Enter your email address
+        &lt;/FormHelperText&gt;
+      ) : (
+        &lt;FormErrorMessage&gt;Email is required&lt;/FormErrorMessage&gt;
+      )}
+    &lt;/FormControl&gt;
+  )
+}</code></pre>
+            </div>
+
+            <div class="code-example">
+                <div class="code-header">Select, Checkbox, Radio</div>
+                <pre><code>import { Select, Checkbox, Radio, RadioGroup, Stack } from '@chakra-ui/react'
+
+function FormInputs() {
+  return (
+    &lt;&gt;
+      &lt;Select placeholder="Select option"&gt;
+        &lt;option value="option1"&gt;Option 1&lt;/option&gt;
+        &lt;option value="option2"&gt;Option 2&lt;/option&gt;
+      &lt;/Select&gt;
+
+      &lt;Checkbox defaultChecked&gt;Checkbox&lt;/Checkbox&gt;
+
+      &lt;RadioGroup defaultValue="1"&gt;
+        &lt;Stack&gt;
+          &lt;Radio value="1"&gt;Option 1&lt;/Radio&gt;
+          &lt;Radio value="2"&gt;Option 2&lt;/Radio&gt;
+        &lt;/Stack&gt;
+      &lt;/RadioGroup&gt;
+    &lt;/&gt;
+  )
+}</code></pre>
+            </div>
+
+            <h2 id="theme">Theming & Customization</h2>
+            <p>Customize Chakra UI theme untuk match brand Anda.</p>
+
+            <div class="code-example">
+                <div class="code-header">Custom Theme</div>
+                <pre><code>import { extendTheme, ChakraProvider } from '@chakra-ui/react'
+
+const theme = extendTheme({
+  colors: {
+    brand: {
+      50: '#f0f9ff',
+      100: '#e0f2fe',
+      500: '#0ea5e9',
+      900: '#0c4a6e',
+    },
+  },
+  fonts: {
+    heading: 'Inter, sans-serif',
+    body: 'Inter, sans-serif',
+  },
+  components: {
+    Button: {
+      baseStyle: {
+        fontWeight: 'bold',
+      },
+      variants: {
+        solid: {
+          bg: 'brand.500',
+          color: 'white',
+        },
+      },
+    },
+  },
+})
+
+function App() {
+  return (
+    &lt;ChakraProvider theme={theme}&gt;
+      &lt;YourApp /&gt;
+    &lt;/ChakraProvider&gt;
+  )
+}</code></pre>
+            </div>
+
+            <h2 id="responsive">Responsive Design</h2>
+            <p>Chakra UI memudahkan responsive design dengan array atau object syntax.</p>
+
+            <div class="code-example">
+                <div class="code-header">Responsive Props</div>
+                <pre><code>import { Box, Text } from '@chakra-ui/react'
+
+function ResponsiveExample() {
+  return (
+    &lt;&gt;
+      {/* Array syntax */}
+      &lt;Box 
+        width={['100%', '50%', '25%']}
+        bg={['red.500', 'green.500', 'blue.500']}
+      &gt;
+        Responsive Box
+      &lt;/Box&gt;
+
+      {/* Object syntax */}
+      &lt;Text
+        fontSize={{ base: 'sm', md: 'md', lg: 'lg' }}
+        color={{ base: 'red.500', md: 'blue.500' }}
+      &gt;
+        Responsive Text
+      &lt;/Text&gt;
+
+      {/* Hide/Show */}
+      &lt;Box display={{ base: 'none', md: 'block' }}&gt;
+        Hidden on mobile
+      &lt;/Box&gt;
+    &lt;/&gt;
+  )
+}</code></pre>
+            </div>
+
+            <h2 id="hooks">Chakra Hooks</h2>
+            <p>Chakra UI menyediakan custom hooks untuk berbagai use cases.</p>
+
+            <div class="code-example">
+                <div class="code-header">useToast, useDisclosure</div>
+                <pre><code>import { useToast, useDisclosure } from '@chakra-ui/react'
+
+function HooksExample() {
+  const toast = useToast()
+  const { isOpen, onOpen, onClose } = useDisclosure()
+
+  const showToast = () => {
+    toast({
+      title: 'Success',
+      description: 'Operation completed',
+      status: 'success',
+      duration: 3000,
+      isClosable: true,
+    })
+  }
+
+  return (
+    &lt;&gt;
+      &lt;Button onClick={showToast}&gt;Show Toast&lt;/Button&gt;
+      
+      &lt;Button onClick={onOpen}&gt;Open Modal&lt;/Button&gt;
+      &lt;Modal isOpen={isOpen} onClose={onClose}&gt;
+        &lt;ModalOverlay /&gt;
+        &lt;ModalContent&gt;
+          &lt;ModalHeader&gt;Modal Title&lt;/ModalHeader&gt;
+          &lt;ModalBody&gt;Modal content&lt;/ModalBody&gt;
+        &lt;/ModalContent&gt;
+      &lt;/Modal&gt;
+    &lt;/&gt;
+  )
+}</code></pre>
+            </div>
+
+            <h2 id="icons">Icons</h2>
+            <p>Chakra UI menyediakan icon library yang terintegrasi.</p>
+
+            <div class="code-example">
+                <div class="code-header">Using Icons</div>
+                <pre><code>import { SearchIcon, EmailIcon, PhoneIcon } from '@chakra-ui/icons'
+
+function IconExample() {
+  return (
+    &lt;&gt;
+      &lt;SearchIcon w={6} h={6} color="blue.500" /&gt;
+      &lt;EmailIcon /&gt;
+      &lt;PhoneIcon /&gt;
+      
+      &lt;Button leftIcon={&lt;EmailIcon /&gt;}&gt;Email&lt;/Button&gt;
+      &lt;Button rightIcon={&lt;SearchIcon /&gt;}&gt;Search&lt;/Button&gt;
+    &lt;/&gt;
+  )
+}</code></pre>
+            </div>
+
+            <h2 id="examples">Complete Example</h2>
+            <p>Contoh lengkap card component dengan Chakra UI.</p>
+
+            <div class="code-example">
+                <div class="code-header">User Card</div>
+                <pre><code>import {
+  Box,
+  Image,
+  Badge,
+  Text,
+  Button,
+  Stack,
+  Heading,
+  useColorModeValue
+} from '@chakra-ui/react'
+
+function UserCard() {
+  const bg = useColorModeValue('white', 'gray.800')
+  
+  return (
+    &lt;Box
+      maxW="sm"
+      borderWidth="1px"
+      borderRadius="lg"
+      overflow="hidden"
+      bg={bg}
+      boxShadow="lg"
+    &gt;
+      &lt;Image src="avatar.jpg" alt="User" /&gt;
+
+      &lt;Box p={6}&gt;
+        &lt;Stack spacing={3}&gt;
+          &lt;Badge colorScheme="green"&gt;Active&lt;/Badge&gt;
+          
+          &lt;Heading size="md"&gt;John Doe&lt;/Heading&gt;
+          
+          &lt;Text color="gray.500"&gt;
+            Web Developer
+          &lt;/Text&gt;
+          
+          &lt;Text&gt;
+            Passionate about building great user experiences
+          &lt;/Text&gt;
+          
+          &lt;Button colorScheme="blue" width="full"&gt;
+            View Profile
+          &lt;/Button&gt;
+        &lt;/Stack&gt;
+      &lt;/Box&gt;
+    &lt;/Box&gt;
+  )
+}</code></pre>
+            </div>
+
+            <div class="note">
+                <strong>Tips:</strong> Chakra UI sangat accessible by default, mendukung dark mode out of the box, dan memiliki TypeScript support yang excellent. Gunakan style props untuk styling cepat tanpa CSS.
+            </div>
+
+            <div class="nav-buttons">
+                <a href="angular-tutorial.html">← Tutorial Angular</a>
+                <a href="shadcn-tutorial.html">Tutorial Shadcn UI →</a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 LearnCode. Tutorial Pemrograman untuk Semua.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailwind CSS Editor - LearnCode</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div class="editor-container">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">LearnCode - Tailwind CSS Editor</div>
+                <ul class="nav-menu">
+                    <li><a href="tailwind-tutorial.html">← Kembali ke Tutorial</a></li>
+                    <li><a href="index.html">Home</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="editor-toolbar">
+            <button onclick="runCode()">▶ Jalankan Kode</button>
+            <button onclick="clearCode()">🗑️ Hapus</button>
+            <button onclick="loadExample()">📝 Contoh</button>
+        </div>
+
+        <div class="editor-layout">
+            <div class="editor-panel">
+                <div class="panel-header">Tailwind HTML Editor</div>
+                <textarea id="code-editor" spellcheck="false"><div class="bg-gradient-to-r from-blue-500 to-purple-600 p-8 rounded-lg shadow-lg text-white">
+    <h1 class="text-4xl font-bold mb-4">Halo Tailwind CSS!</h1>
+    <p class="text-lg mb-6">Utility-first CSS framework untuk styling cepat</p>
+    <button class="bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">
+        Click Me
+    </button>
+</div>
+
+<div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="bg-white p-6 rounded-lg shadow-md">
+        <h3 class="text-xl font-bold text-gray-800 mb-2">Card 1</h3>
+        <p class="text-gray-600">Ini adalah card dengan Tailwind CSS</p>
+    </div>
+    <div class="bg-white p-6 rounded-lg shadow-md">
+        <h3 class="text-xl font-bold text-gray-800 mb-2">Card 2</h3>
+        <p class="text-gray-600">Responsive dan mudah di-customize</p>
+    </div>
+    <div class="bg-white p-6 rounded-lg shadow-md">
+        <h3 class="text-xl font-bold text-gray-800 mb-2">Card 3</h3>
+        <p class="text-gray-600">Utility classes yang powerful</p>
+    </div>
+</div></textarea>
+            </div>
+
+            <div class="editor-panel">
+                <div class="panel-header">Preview</div>
+                <iframe id="output-frame" style="width: 100%; height: 100%; border: none; background: white;"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function runCode() {
+            const code = document.getElementById('code-editor').value;
+            const outputFrame = document.getElementById('output-frame');
+            
+            const html = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <script src="https://cdn.tailwindcss.com"><\/script>
+                    <style>
+                        body { padding: 20px; background: #f3f4f6; }
+                    </style>
+                </head>
+                <body>
+                    ${code}
+                </body>
+                </html>
+            `;
+            
+            const iframeDoc = outputFrame.contentDocument || outputFrame.contentWindow.document;
+            iframeDoc.open();
+            iframeDoc.write(html);
+            iframeDoc.close();
+        }
+
+        function clearCode() {
+            if (confirm('Apakah Anda yakin ingin menghapus semua kode?')) {
+                document.getElementById('code-editor').value = '';
+                document.getElementById('output-frame').src = 'about:blank';
+            }
+        }
+
+        function loadExample() {
+            const examples = [
+                {
+                    name: "Button Variants",
+                    code: `<div class="space-y-4">
+    <h2 class="text-2xl font-bold text-gray-800 mb-4">Button Variants</h2>
+    
+    <button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+        Primary Button
+    </button>
+    
+    <button class="bg-transparent hover:bg-blue-500 text-blue-700 font-semibold hover:text-white py-2 px-4 border border-blue-500 hover:border-transparent rounded">
+        Outline Button
+    </button>
+    
+    <button class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-full">
+        Rounded Button
+    </button>
+    
+    <button class="bg-red-500 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-lg text-lg">
+        Large Button
+    </button>
+</div>`
+                },
+                {
+                    name: "Card Component",
+                    code: `<div class="max-w-sm rounded-lg overflow-hidden shadow-lg bg-white">
+    <img class="w-full h-48 object-cover" src="https://via.placeholder.com/400x200" alt="Card image">
+    <div class="px-6 py-4">
+        <div class="font-bold text-xl mb-2 text-gray-800">Card Title</div>
+        <p class="text-gray-700 text-base">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
+            Sed do eiusmod tempor incididunt ut labore.
+        </p>
+    </div>
+    <div class="px-6 pt-4 pb-2">
+        <span class="inline-block bg-gray-200 rounded-full px-3 py-1 text-sm font-semibold text-gray-700 mr-2 mb-2">#tag1</span>
+        <span class="inline-block bg-gray-200 rounded-full px-3 py-1 text-sm font-semibold text-gray-700 mr-2 mb-2">#tag2</span>
+        <span class="inline-block bg-gray-200 rounded-full px-3 py-1 text-sm font-semibold text-gray-700 mr-2 mb-2">#tag3</span>
+    </div>
+</div>`
+                },
+                {
+                    name: "Form",
+                    code: `<div class="max-w-md mx-auto bg-white rounded-lg shadow-md p-6">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6">Login Form</h2>
+    <form class="space-y-4">
+        <div>
+            <label class="block text-gray-700 text-sm font-bold mb-2" for="email">
+                Email
+            </label>
+            <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500" 
+                   id="email" type="email" placeholder="Email">
+        </div>
+        <div>
+            <label class="block text-gray-700 text-sm font-bold mb-2" for="password">
+                Password
+            </label>
+            <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500" 
+                   id="password" type="password" placeholder="Password">
+        </div>
+        <div class="flex items-center justify-between">
+            <button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline w-full" 
+                    type="button">
+                Sign In
+            </button>
+        </div>
+    </form>
+</div>`
+                }
+            ];
+            
+            const choice = prompt(
+                "Pilih contoh:\n" +
+                "1. Button Variants\n" +
+                "2. Card Component\n" +
+                "3. Form\n\n" +
+                "Masukkan nomor (1-3):"
+            );
+            
+            if (choice >= 1 && choice <= 3) {
+                document.getElementById('code-editor').value = examples[choice - 1].code;
+                runCode();
+            }
+        }
+
+        window.onload = function() {
+            runCode();
+        };
+    </script>
+</body>
+</html>

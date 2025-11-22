@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial JavaScript - LearnCode</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">LearnCode</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="html-tutorial.html">HTML</a></li>
+                <li><a href="css-tutorial.html">CSS</a></li>
+                <li><a href="js-tutorial.html">JavaScript</a></li>
+                <li><a href="python-tutorial.html">Python</a></li>
+                <li><a href="php-tutorial.html">PHP</a></li>
+                <li><a href="react-tutorial.html">React</a></li>
+                <li><a href="editor.html" class="try-btn">Try Editor</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="tutorial-container">
+        <aside class="sidebar">
+            <h3>Tutorial JavaScript</h3>
+            <ul>
+                <li><a href="#intro" class="active">Pengenalan JS</a></li>
+                <li><a href="#syntax">Sintaks</a></li>
+                <li><a href="#variables">Variabel</a></li>
+                <li><a href="#operators">Operator</a></li>
+                <li><a href="#functions">Function</a></li>
+                <li><a href="#events">Event</a></li>
+                <li><a href="#arrays">Array</a></li>
+                <li><a href="#objects">Object</a></li>
+                <li><a href="#dom">DOM</a></li>
+                <li><a href="#loops">Loop</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <h1 id="intro">Tutorial JavaScript</h1>
+            <p>JavaScript adalah bahasa pemrograman yang digunakan untuk membuat halaman web interaktif. JavaScript dapat mengubah konten HTML, mengubah style CSS, dan merespons event pengguna.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh JavaScript</div>
+                <pre><code>&lt;script&gt;
+document.getElementById("demo").innerHTML = "Halo JavaScript!";
+&lt;/script&gt;</code></pre>
+            </div>
+            <a href="editor.html" class="try-button">Coba JavaScript Editor →</a>
+
+            <h2 id="syntax">Sintaks JavaScript</h2>
+            <p>Sintaks JavaScript adalah aturan bagaimana program JavaScript dibuat. JavaScript statement dipisahkan oleh titik koma.</p>
+
+            <div class="code-example">
+                <div class="code-header">Sintaks Dasar</div>
+                <pre><code>// Ini adalah komentar
+var x = 5;
+var y = 6;
+var z = x + y;
+
+console.log(z); // Output: 11</code></pre>
+            </div>
+
+            <h2 id="variables">Variabel JavaScript</h2>
+            <p>Variabel adalah container untuk menyimpan nilai data. JavaScript memiliki 3 cara untuk mendeklarasikan variabel: var, let, dan const.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Variabel</div>
+                <pre><code>var nama = "John";
+let umur = 25;
+const PI = 3.14;
+
+console.log(nama);
+console.log(umur);
+console.log(PI);</code></pre>
+            </div>
+
+            <div class="note">
+                <strong>Perbedaan:</strong> var memiliki function scope, let dan const memiliki block scope. const tidak bisa diubah setelah dideklarasikan.
+            </div>
+
+            <h2 id="operators">Operator JavaScript</h2>
+            <p>JavaScript memiliki berbagai jenis operator: aritmatika, assignment, comparison, logical, dan lainnya.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Operator</div>
+                <pre><code>// Operator Aritmatika
+let a = 10 + 5;  // 15
+let b = 10 - 5;  // 5
+let c = 10 * 5;  // 50
+let d = 10 / 5;  // 2
+
+// Operator Comparison
+let x = 5;
+console.log(x == 5);   // true
+console.log(x === "5"); // false
+console.log(x > 3);    // true
+
+// Operator Logical
+let y = true;
+let z = false;
+console.log(y && z);   // false
+console.log(y || z);   // true</code></pre>
+            </div>
+
+            <h2 id="functions">Function JavaScript</h2>
+            <p>Function adalah blok kode yang dirancang untuk melakukan tugas tertentu. Function dieksekusi ketika dipanggil.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Function</div>
+                <pre><code>// Function Declaration
+function sapa(nama) {
+    return "Halo " + nama;
+}
+
+console.log(sapa("John")); // Output: Halo John
+
+// Arrow Function
+const tambah = (a, b) => {
+    return a + b;
+}
+
+console.log(tambah(5, 3)); // Output: 8</code></pre>
+            </div>
+
+            <h2 id="events">Event JavaScript</h2>
+            <p>Event HTML adalah "sesuatu" yang terjadi pada elemen HTML. JavaScript dapat "bereaksi" terhadap event ini.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Event</div>
+                <pre><code>&lt;button onclick="tampilkanPesan()"&gt;Klik Saya&lt;/button&gt;
+
+&lt;script&gt;
+function tampilkanPesan() {
+    alert("Tombol diklik!");
+}
+
+// Event Listener
+document.getElementById("myBtn").addEventListener("click", function() {
+    alert("Tombol diklik!");
+});
+&lt;/script&gt;</code></pre>
+            </div>
+
+            <h2 id="arrays">Array JavaScript</h2>
+            <p>Array digunakan untuk menyimpan beberapa nilai dalam satu variabel.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Array</div>
+                <pre><code>let buah = ["Apel", "Jeruk", "Mangga"];
+
+console.log(buah[0]); // Apel
+console.log(buah.length); // 3
+
+// Array Methods
+buah.push("Pisang");  // Tambah di akhir
+buah.pop();           // Hapus dari akhir
+buah.shift();         // Hapus dari awal
+buah.unshift("Anggur"); // Tambah di awal</code></pre>
+            </div>
+
+            <h2 id="objects">Object JavaScript</h2>
+            <p>Object adalah variabel yang dapat berisi banyak nilai. Nilai ditulis sebagai pasangan name:value.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Object</div>
+                <pre><code>let person = {
+    nama: "John",
+    umur: 30,
+    kota: "Jakarta",
+    sapa: function() {
+        return "Halo " + this.nama;
+    }
+};
+
+console.log(person.nama);  // John
+console.log(person.umur);  // 30
+console.log(person.sapa()); // Halo John</code></pre>
+            </div>
+
+            <h2 id="dom">DOM Manipulation</h2>
+            <p>DOM (Document Object Model) adalah interface pemrograman untuk dokumen HTML. JavaScript dapat mengubah semua elemen HTML di halaman.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh DOM</div>
+                <pre><code>// Mengubah konten
+document.getElementById("demo").innerHTML = "Halo!";
+
+// Mengubah style
+document.getElementById("demo").style.color = "red";
+
+// Menambah elemen
+let newElement = document.createElement("p");
+newElement.innerHTML = "Paragraf baru";
+document.body.appendChild(newElement);</code></pre>
+            </div>
+
+            <h2 id="loops">Loop JavaScript</h2>
+            <p>Loop digunakan untuk menjalankan blok kode berulang kali.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Loop</div>
+                <pre><code>// For Loop
+for (let i = 0; i < 5; i++) {
+    console.log(i);
+}
+
+// While Loop
+let i = 0;
+while (i < 5) {
+    console.log(i);
+    i++;
+}
+
+// For...of Loop
+let buah = ["Apel", "Jeruk", "Mangga"];
+for (let item of buah) {
+    console.log(item);
+}</code></pre>
+            </div>
+
+            <div class="nav-buttons">
+                <a href="css-tutorial.html">← Tutorial CSS</a>
+                <a href="editor.html">Try Editor →</a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 LearnCode. Tutorial Pemrograman untuk Semua.</p>
+    </footer>
+</body>
+</html>

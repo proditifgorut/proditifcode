@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial React - LearnCode</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">LearnCode</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="html-tutorial.html">HTML</a></li>
+                <li><a href="css-tutorial.html">CSS</a></li>
+                <li><a href="js-tutorial.html">JavaScript</a></li>
+                <li><a href="python-tutorial.html">Python</a></li>
+                <li><a href="php-tutorial.html">PHP</a></li>
+                <li><a href="react-tutorial.html">React</a></li>
+                <li><a href="editor.html" class="try-btn">Try Editor</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="tutorial-container">
+        <aside class="sidebar">
+            <h3>Tutorial React</h3>
+            <ul>
+                <li><a href="#intro" class="active">Pengenalan React</a></li>
+                <li><a href="#jsx">JSX</a></li>
+                <li><a href="#components">Components</a></li>
+                <li><a href="#props">Props</a></li>
+                <li><a href="#state">State</a></li>
+                <li><a href="#hooks">Hooks</a></li>
+                <li><a href="#events">Events</a></li>
+                <li><a href="#lists">Lists</a></li>
+                <li><a href="#forms">Forms</a></li>
+                <li><a href="#lifecycle">Lifecycle</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <h1 id="intro">Tutorial React</h1>
+            <p>React adalah JavaScript library untuk membangun user interface. React membuat pembuatan UI interaktif menjadi mudah dengan component-based architecture.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh React</div>
+                <pre><code>import React from 'react';
+
+function App() {
+    return &lt;h1&gt;Halo Dunia!&lt;/h1&gt;;
+}
+
+export default App;</code></pre>
+            </div>
+
+            <a href="react-editor.html" class="try-button">Coba React Editor →</a>
+
+            <h2 id="jsx">JSX</h2>
+            <p>JSX adalah syntax extension untuk JavaScript. JSX memungkinkan kita menulis HTML di dalam JavaScript.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh JSX</div>
+                <pre><code>const element = &lt;h1&gt;Halo Dunia!&lt;/h1&gt;;
+
+// JSX dengan expression
+const name = "John";
+const element = &lt;h1&gt;Halo, {name}!&lt;/h1&gt;;
+
+// JSX dengan attributes
+const element = &lt;img src="logo.png" alt="Logo" /&gt;;
+
+// JSX dengan children
+const element = (
+    &lt;div&gt;
+        &lt;h1&gt;Halo!&lt;/h1&gt;
+        &lt;p&gt;Selamat datang di React&lt;/p&gt;
+    &lt;/div&gt;
+);</code></pre>
+            </div>
+
+            <h2 id="components">Components</h2>
+            <p>Components adalah building blocks dari aplikasi React. Components dapat berupa function atau class.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Components</div>
+                <pre><code>// Function Component
+function Welcome(props) {
+    return &lt;h1&gt;Halo, {props.name}&lt;/h1&gt;;
+}
+
+// Arrow Function Component
+const Welcome = (props) =&gt; {
+    return &lt;h1&gt;Halo, {props.name}&lt;/h1&gt;;
+}
+
+// Class Component
+class Welcome extends React.Component {
+    render() {
+        return &lt;h1&gt;Halo, {this.props.name}&lt;/h1&gt;;
+    }
+}
+
+// Menggunakan component
+function App() {
+    return (
+        &lt;div&gt;
+            &lt;Welcome name="John" /&gt;
+            &lt;Welcome name="Jane" /&gt;
+        &lt;/div&gt;
+    );
+}</code></pre>
+            </div>
+
+            <h2 id="props">Props</h2>
+            <p>Props (properties) adalah cara untuk passing data dari parent component ke child component. Props bersifat read-only.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Props</div>
+                <pre><code>function UserCard(props) {
+    return (
+        &lt;div className="card"&gt;
+            &lt;h2&gt;{props.name}&lt;/h2&gt;
+            &lt;p&gt;{props.email}&lt;/p&gt;
+            &lt;p&gt;Umur: {props.age}&lt;/p&gt;
+        &lt;/div&gt;
+    );
+}
+
+// Menggunakan component dengan props
+function App() {
+    return (
+        &lt;div&gt;
+            &lt;UserCard 
+                name="John Doe" 
+                email="john@example.com" 
+                age={30} 
+            /&gt;
+        &lt;/div&gt;
+    );
+}
+
+// Destructuring props
+function UserCard({ name, email, age }) {
+    return (
+        &lt;div className="card"&gt;
+            &lt;h2&gt;{name}&lt;/h2&gt;
+            &lt;p&gt;{email}&lt;/p&gt;
+            &lt;p&gt;Umur: {age}&lt;/p&gt;
+        &lt;/div&gt;
+    );
+}</code></pre>
+            </div>
+
+            <h2 id="state">State</h2>
+            <p>State adalah data yang dapat berubah dalam component. Ketika state berubah, component akan re-render.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh State</div>
+                <pre><code>import React, { useState } from 'react';
+
+function Counter() {
+    const [count, setCount] = useState(0);
+
+    return (
+        &lt;div&gt;
+            &lt;p&gt;Count: {count}&lt;/p&gt;
+            &lt;button onClick={() =&gt; setCount(count + 1)}&gt;
+                Tambah
+            &lt;/button&gt;
+            &lt;button onClick={() =&gt; setCount(count - 1)}&gt;
+                Kurang
+            &lt;/button&gt;
+            &lt;button onClick={() =&gt; setCount(0)}&gt;
+                Reset
+            &lt;/button&gt;
+        &lt;/div&gt;
+    );
+}</code></pre>
+            </div>
+
+            <h2 id="hooks">Hooks</h2>
+            <p>Hooks adalah function yang memungkinkan Anda "hook into" React features dari function components.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Hooks</div>
+                <pre><code>import React, { useState, useEffect } from 'react';
+
+function Example() {
+    // useState Hook
+    const [count, setCount] = useState(0);
+    const [name, setName] = useState('');
+
+    // useEffect Hook
+    useEffect(() =&gt; {
+        document.title = `Count: ${count}`;
+        
+        // Cleanup function
+        return () =&gt; {
+            console.log('Cleanup');
+        };
+    }, [count]); // Dependency array
+
+    return (
+        &lt;div&gt;
+            &lt;p&gt;Count: {count}&lt;/p&gt;
+            &lt;button onClick={() =&gt; setCount(count + 1)}&gt;
+                Tambah
+            &lt;/button&gt;
+            &lt;input 
+                value={name}
+                onChange={(e) =&gt; setName(e.target.value)}
+                placeholder="Masukkan nama"
+            /&gt;
+        &lt;/div&gt;
+    );
+}</code></pre>
+            </div>
+
+            <h2 id="events">Events</h2>
+            <p>Handling events di React mirip dengan handling events di DOM, dengan beberapa perbedaan sintaks.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Events</div>
+                <pre><code>function Button() {
+    const handleClick = () =&gt; {
+        alert('Tombol diklik!');
+    };
+
+    const handleSubmit = (e) =&gt; {
+        e.preventDefault();
+        console.log('Form submitted');
+    };
+
+    return (
+        &lt;div&gt;
+            &lt;button onClick={handleClick}&gt;
+                Klik Saya
+            &lt;/button&gt;
+            
+            &lt;form onSubmit={handleSubmit}&gt;
+                &lt;input type="text" /&gt;
+                &lt;button type="submit"&gt;Submit&lt;/button&gt;
+            &lt;/form&gt;
+        &lt;/div&gt;
+    );
+}</code></pre>
+            </div>
+
+            <h2 id="lists">Lists dan Keys</h2>
+            <p>Rendering multiple components menggunakan JavaScript array methods seperti map().</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Lists</div>
+                <pre><code>function TodoList() {
+    const todos = [
+        { id: 1, text: 'Belajar React' },
+        { id: 2, text: 'Buat Project' },
+        { id: 3, text: 'Deploy App' }
+    ];
+
+    return (
+        &lt;ul&gt;
+            {todos.map(todo =&gt; (
+                &lt;li key={todo.id}&gt;{todo.text}&lt;/li&gt;
+            ))}
+        &lt;/ul&gt;
+    );
+}
+
+// Dengan component
+function TodoItem({ todo }) {
+    return &lt;li&gt;{todo.text}&lt;/li&gt;;
+}
+
+function TodoList() {
+    const todos = [
+        { id: 1, text: 'Belajar React' },
+        { id: 2, text: 'Buat Project' }
+    ];
+
+    return (
+        &lt;ul&gt;
+            {todos.map(todo =&gt; (
+                &lt;TodoItem key={todo.id} todo={todo} /&gt;
+            ))}
+        &lt;/ul&gt;
+    );
+}</code></pre>
+            </div>
+
+            <h2 id="forms">Forms</h2>
+            <p>Form elements di React bekerja sedikit berbeda karena form elements secara natural menyimpan internal state.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Forms</div>
+                <pre><code>import React, { useState } from 'react';
+
+function LoginForm() {
+    const [formData, setFormData] = useState({
+        username: '',
+        password: ''
+    });
+
+    const handleChange = (e) =&gt; {
+        setFormData({
+            ...formData,
+            [e.target.name]: e.target.value
+        });
+    };
+
+    const handleSubmit = (e) =&gt; {
+        e.preventDefault();
+        console.log('Login:', formData);
+    };
+
+    return (
+        &lt;form onSubmit={handleSubmit}&gt;
+            &lt;input
+                type="text"
+                name="username"
+                value={formData.username}
+                onChange={handleChange}
+                placeholder="Username"
+            /&gt;
+            &lt;input
+                type="password"
+                name="password"
+                value={formData.password}
+                onChange={handleChange}
+                placeholder="Password"
+            /&gt;
+            &lt;button type="submit"&gt;Login&lt;/button&gt;
+        &lt;/form&gt;
+    );
+}</code></pre>
+            </div>
+
+            <h2 id="lifecycle">Lifecycle Methods</h2>
+            <p>Dengan Hooks, kita menggunakan useEffect untuk lifecycle operations.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Lifecycle</div>
+                <pre><code>import React, { useState, useEffect } from 'react';
+
+function DataFetcher() {
+    const [data, setData] = useState(null);
+    const [loading, setLoading] = useState(true);
+
+    // ComponentDidMount
+    useEffect(() =&gt; {
+        fetchData();
+    }, []); // Empty array = run once
+
+    // ComponentDidUpdate
+    useEffect(() =&gt; {
+        console.log('Data updated:', data);
+    }, [data]); // Run when data changes
+
+    // ComponentWillUnmount
+    useEffect(() =&gt; {
+        return () =&gt; {
+            console.log('Component unmounted');
+        };
+    }, []);
+
+    const fetchData = async () =&gt; {
+        try {
+            const response = await fetch('api/data');
+            const result = await response.json();
+            setData(result);
+            setLoading(false);
+        } catch (error) {
+            console.error('Error:', error);
+        }
+    };
+
+    if (loading) return &lt;p&gt;Loading...&lt;/p&gt;;
+    
+    return &lt;div&gt;{JSON.stringify(data)}&lt;/div&gt;;
+}</code></pre>
+            </div>
+
+            <div class="note">
+                <strong>Tips:</strong> React menggunakan Virtual DOM untuk performa yang optimal. Selalu gunakan key yang unik saat rendering lists, dan hindari mutasi state secara langsung.
+            </div>
+
+            <div class="nav-buttons">
+                <a href="php-tutorial.html">← Tutorial PHP</a>
+                <a href="index.html">Home →</a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 LearnCode. Tutorial Pemrograman untuk Semua.</p>
+    </footer>
+</body>
+</html>

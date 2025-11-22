@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Angular - LearnCode</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">LearnCode</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="html-tutorial.html">HTML</a></li>
+                <li><a href="css-tutorial.html">CSS</a></li>
+                <li><a href="js-tutorial.html">JavaScript</a></li>
+                <li><a href="python-tutorial.html">Python</a></li>
+                <li><a href="php-tutorial.html">PHP</a></li>
+                <li><a href="react-tutorial.html">React</a></li>
+                <li><a href="typescript-tutorial.html">TypeScript</a></li>
+                <li><a href="java-tutorial.html">Java</a></li>
+                <li><a href="cpp-tutorial.html">C++</a></li>
+                <li><a href="sql-tutorial.html">SQL</a></li>
+                <li><a href="tailwind-tutorial.html">Tailwind</a></li>
+                <li><a href="angular-tutorial.html">Angular</a></li>
+                <li><a href="chakra-tutorial.html">Chakra UI</a></li>
+                <li><a href="shadcn-tutorial.html">Shadcn UI</a></li>
+                <li><a href="editor.html" class="try-btn">Try Editor</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="tutorial-container">
+        <aside class="sidebar">
+            <h3>Tutorial Angular</h3>
+            <ul>
+                <li><a href="#intro" class="active">Pengenalan</a></li>
+                <li><a href="#setup">Setup</a></li>
+                <li><a href="#components">Components</a></li>
+                <li><a href="#templates">Templates</a></li>
+                <li><a href="#directives">Directives</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#routing">Routing</a></li>
+                <li><a href="#forms">Forms</a></li>
+                <li><a href="#http">HTTP Client</a></li>
+                <li><a href="#rxjs">RxJS</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <h1 id="intro">Tutorial Angular</h1>
+            <p>Angular adalah platform dan framework untuk membangun single-page client applications menggunakan HTML dan TypeScript. Angular ditulis dalam TypeScript dan dikembangkan oleh Google.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Angular Component</div>
+                <pre><code>import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-root',
+  template: `&lt;h1&gt;{{ title }}&lt;/h1&gt;`,
+  styles: ['h1 { color: blue; }']
+})
+export class AppComponent {
+  title = 'Halo Angular!';
+}</code></pre>
+            </div>
+
+            <h2 id="setup">Setup & Installation</h2>
+            <p>Install Angular CLI dan buat project baru.</p>
+
+            <div class="code-example">
+                <div class="code-header">Install Angular CLI</div>
+                <pre><code>// Install Angular CLI globally
+npm install -g @angular/cli
+
+// Cek versi
+ng version
+
+// Buat project baru
+ng new my-app
+
+// Masuk ke folder project
+cd my-app
+
+// Jalankan development server
+ng serve
+
+// Buka browser di http://localhost:4200</code></pre>
+            </div>
+
+            <h2 id="components">Components</h2>
+            <p>Components adalah building blocks dari aplikasi Angular. Setiap component terdiri dari TypeScript class, HTML template, dan CSS styles.</p>
+
+            <div class="code-example">
+                <div class="code-header">Create Component</div>
+                <pre><code>// Generate component
+ng generate component user
+
+// user.component.ts
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-user',
+  templateUrl: './user.component.html',
+  styleUrls: ['./user.component.css']
+})
+export class UserComponent {
+  name: string = 'John Doe';
+  age: number = 30;
+  
+  greet(): string {
+    return `Halo, ${this.name}!`;
+  }
+}</code></pre>
+            </div>
+
+            <div class="code-example">
+                <div class="code-header">user.component.html</div>
+                <pre><code>&lt;div class="user-card"&gt;
+    &lt;h2&gt;{{ name }}&lt;/h2&gt;
+    &lt;p&gt;Age: {{ age }}&lt;/p&gt;
+    &lt;button (click)="greet()"&gt;Greet&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+
+            <h2 id="templates">Templates & Data Binding</h2>
+            <p>Angular menyediakan berbagai cara untuk binding data antara component dan template.</p>
+
+            <div class="code-example">
+                <div class="code-header">Data Binding</div>
+                <pre><code>// component.ts
+export class AppComponent {
+  title = 'My App';
+  imageUrl = 'assets/logo.png';
+  isDisabled = false;
+  
+  handleClick() {
+    console.log('Button clicked!');
+  }
+}
+
+// template.html
+&lt;!-- Interpolation --&gt;
+&lt;h1&gt;{{ title }}&lt;/h1&gt;
+
+&lt;!-- Property Binding --&gt;
+&lt;img [src]="imageUrl" alt="Logo"&gt;
+&lt;button [disabled]="isDisabled"&gt;Click Me&lt;/button&gt;
+
+&lt;!-- Event Binding --&gt;
+&lt;button (click)="handleClick()"&gt;Click Me&lt;/button&gt;
+
+&lt;!-- Two-way Binding --&gt;
+&lt;input [(ngModel)]="title"&gt;</code></pre>
+            </div>
+
+            <h2 id="directives">Directives</h2>
+            <p>Directives adalah classes yang menambahkan behavior ke elements di Angular applications.</p>
+
+            <div class="code-example">
+                <div class="code-header">Structural Directives</div>
+                <pre><code>// *ngIf - Conditional rendering
+&lt;div *ngIf="isLoggedIn"&gt;
+    Welcome back!
+&lt;/div&gt;
+
+&lt;div *ngIf="isLoggedIn; else loginTemplate"&gt;
+    Welcome!
+&lt;/div&gt;
+&lt;ng-template #loginTemplate&gt;
+    Please login
+&lt;/ng-template&gt;
+
+// *ngFor - Loop through array
+&lt;ul&gt;
+    &lt;li *ngFor="let item of items; let i = index"&gt;
+        {{ i + 1 }}. {{ item.name }}
+    &lt;/li&gt;
+&lt;/ul&gt;
+
+// *ngSwitch
+&lt;div [ngSwitch]="color"&gt;
+    &lt;p *ngSwitchCase="'red'"&gt;Red&lt;/p&gt;
+    &lt;p *ngSwitchCase="'blue'"&gt;Blue&lt;/p&gt;
+    &lt;p *ngSwitchDefault&gt;Other&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+
+            <div class="code-example">
+                <div class="code-header">Attribute Directives</div>
+                <pre><code>// ngClass
+&lt;div [ngClass]="{'active': isActive, 'disabled': isDisabled}"&gt;
+    Content
+&lt;/div&gt;
+
+// ngStyle
+&lt;div [ngStyle]="{'color': textColor, 'font-size': fontSize + 'px'}"&gt;
+    Styled text
+&lt;/div&gt;</code></pre>
+            </div>
+
+            <h2 id="services">Services & Dependency Injection</h2>
+            <p>Services adalah classes yang berisi business logic dan dapat di-inject ke components.</p>
+
+            <div class="code-example">
+                <div class="code-header">Create Service</div>
+                <pre><code>// Generate service
+ng generate service user
+
+// user.service.ts
+import { Injectable } from '@angular/core';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class UserService {
+  private users = [
+    { id: 1, name: 'John' },
+    { id: 2, name: 'Jane' }
+  ];
+
+  getUsers() {
+    return this.users;
+  }
+
+  getUserById(id: number) {
+    return this.users.find(u => u.id === id);
+  }
+
+  addUser(user: any) {
+    this.users.push(user);
+  }
+}
+
+// Inject service in component
+import { Component } from '@angular/core';
+import { UserService } from './user.service';
+
+@Component({
+  selector: 'app-users',
+  template: `
+    &lt;ul&gt;
+      &lt;li *ngFor="let user of users"&gt;{{ user.name }}&lt;/li&gt;
+    &lt;/ul&gt;
+  `
+})
+export class UsersComponent {
+  users: any[] = [];
+
+  constructor(private userService: UserService) {
+    this.users = this.userService.getUsers();
+  }
+}</code></pre>
+            </div>
+
+            <h2 id="routing">Routing</h2>
+            <p>Angular Router memungkinkan navigasi antar views dalam aplikasi.</p>
+
+            <div class="code-example">
+                <div class="code-header">Setup Routing</div>
+                <pre><code>// app-routing.module.ts
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { HomeComponent } from './home/home.component';
+import { AboutComponent } from './about/about.component';
+import { UserDetailComponent } from './user-detail/user-detail.component';
+
+const routes: Routes = [
+  { path: '', component: HomeComponent },
+  { path: 'about', component: AboutComponent },
+  { path: 'user/:id', component: UserDetailComponent },
+  { path: '**', redirectTo: '' }
+];
+
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule]
+})
+export class AppRoutingModule { }
+
+// app.component.html
+&lt;nav&gt;
+  &lt;a routerLink="/" routerLinkActive="active"&gt;Home&lt;/a&gt;
+  &lt;a routerLink="/about" routerLinkActive="active"&gt;About&lt;/a&gt;
+&lt;/nav&gt;
+&lt;router-outlet&gt;&lt;/router-outlet&gt;
+
+// Navigate programmatically
+import { Router } from '@angular/router';
+
+constructor(private router: Router) {}
+
+goToUser(id: number) {
+  this.router.navigate(['/user', id]);
+}</code></pre>
+            </div>
+
+            <h2 id="forms">Forms</h2>
+            <p>Angular menyediakan dua approach untuk handling forms: Template-driven dan Reactive forms.</p>
+
+            <div class="code-example">
+                <div class="code-header">Template-driven Forms</div>
+                <pre><code>// app.module.ts
+import { FormsModule } from '@angular/forms';
+
+// component.ts
+export class LoginComponent {
+  user = {
+    email: '',
+    password: ''
+  };
+
+  onSubmit() {
+    console.log('Form submitted:', this.user);
+  }
+}
+
+// template.html
+&lt;form #loginForm="ngForm" (ngSubmit)="onSubmit()"&gt;
+  &lt;input 
+    type="email" 
+    name="email" 
+    [(ngModel)]="user.email" 
+    required
+  &gt;
+  &lt;input 
+    type="password" 
+    name="password" 
+    [(ngModel)]="user.password" 
+    required
+  &gt;
+  &lt;button type="submit" [disabled]="!loginForm.valid"&gt;
+    Login
+  &lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+
+            <div class="code-example">
+                <div class="code-header">Reactive Forms</div>
+                <pre><code>// app.module.ts
+import { ReactiveFormsModule } from '@angular/forms';
+
+// component.ts
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+
+export class RegisterComponent {
+  registerForm: FormGroup;
+
+  constructor(private fb: FormBuilder) {
+    this.registerForm = this.fb.group({
+      name: ['', Validators.required],
+      email: ['', [Validators.required, Validators.email]],
+      password: ['', [Validators.required, Validators.minLength(6)]]
+    });
+  }
+
+  onSubmit() {
+    if (this.registerForm.valid) {
+      console.log(this.registerForm.value);
+    }
+  }
+}
+
+// template.html
+&lt;form [formGroup]="registerForm" (ngSubmit)="onSubmit()"&gt;
+  &lt;input formControlName="name" placeholder="Name"&gt;
+  &lt;div *ngIf="registerForm.get('name')?.invalid && registerForm.get('name')?.touched"&gt;
+    Name is required
+  &lt;/div&gt;
+
+  &lt;input formControlName="email" placeholder="Email"&gt;
+  &lt;div *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched"&gt;
+    Valid email is required
+  &lt;/div&gt;
+
+  &lt;input type="password" formControlName="password" placeholder="Password"&gt;
+  
+  &lt;button type="submit" [disabled]="!registerForm.valid"&gt;
+    Register
+  &lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+
+            <h2 id="http">HTTP Client</h2>
+            <p>Angular HttpClient untuk berkomunikasi dengan backend APIs.</p>
+
+            <div class="code-example">
+                <div class="code-header">HTTP Requests</div>
+                <pre><code>// app.module.ts
+import { HttpClientModule } from '@angular/common/http';
+
+// data.service.ts
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class DataService {
+  private apiUrl = 'https://api.example.com';
+
+  constructor(private http: HttpClient) {}
+
+  // GET request
+  getUsers(): Observable&lt;any&gt; {
+    return this.http.get(`${this.apiUrl}/users`);
+  }
+
+  // POST request
+  createUser(user: any): Observable&lt;any&gt; {
+    return this.http.post(`${this.apiUrl}/users`, user);
+  }
+
+  // PUT request
+  updateUser(id: number, user: any): Observable&lt;any&gt; {
+    return this.http.put(`${this.apiUrl}/users/${id}`, user);
+  }
+
+  // DELETE request
+  deleteUser(id: number): Observable&lt;any&gt; {
+    return this.http.delete(`${this.apiUrl}/users/${id}`);
+  }
+}
+
+// component.ts
+export class UsersComponent implements OnInit {
+  users: any[] = [];
+
+  constructor(private dataService: DataService) {}
+
+  ngOnInit() {
+    this.dataService.getUsers().subscribe(
+      data => this.users = data,
+      error => console.error('Error:', error)
+    );
+  }
+}</code></pre>
+            </div>
+
+            <h2 id="rxjs">RxJS & Observables</h2>
+            <p>Angular menggunakan RxJS untuk reactive programming dengan Observables.</p>
+
+            <div class="code-example">
+                <div class="code-header">RxJS Operators</div>
+                <pre><code>import { map, filter, debounceTime, distinctUntilChanged } from 'rxjs/operators';
+
+// Map operator
+this.dataService.getUsers().pipe(
+  map(users => users.filter(u => u.active))
+).subscribe(activeUsers => {
+  console.log(activeUsers);
+});
+
+// Search with debounce
+searchTerm$ = new Subject&lt;string&gt;();
+
+ngOnInit() {
+  this.searchTerm$.pipe(
+    debounceTime(300),
+    distinctUntilChanged()
+  ).subscribe(term => {
+    this.search(term);
+  });
+}
+
+onSearchChange(term: string) {
+  this.searchTerm$.next(term);
+}
+
+// Combine multiple observables
+import { forkJoin } from 'rxjs';
+
+forkJoin({
+  users: this.dataService.getUsers(),
+  posts: this.dataService.getPosts()
+}).subscribe(({ users, posts }) => {
+  console.log('Users:', users);
+  console.log('Posts:', posts);
+});</code></pre>
+            </div>
+
+            <div class="note">
+                <strong>Tips:</strong> Gunakan Angular CLI untuk generate components, services, dan modules. Manfaatkan Angular DevTools untuk debugging. Ikuti Angular style guide untuk code consistency.
+            </div>
+
+            <div class="nav-buttons">
+                <a href="tailwind-tutorial.html">← Tutorial Tailwind</a>
+                <a href="chakra-tutorial.html">Tutorial Chakra UI →</a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 LearnCode. Tutorial Pemrograman untuk Semua.</p>
+    </footer>
+</body>
+</html>

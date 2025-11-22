@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Python - LearnCode</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">LearnCode</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="html-tutorial.html">HTML</a></li>
+                <li><a href="css-tutorial.html">CSS</a></li>
+                <li><a href="js-tutorial.html">JavaScript</a></li>
+                <li><a href="python-tutorial.html">Python</a></li>
+                <li><a href="php-tutorial.html">PHP</a></li>
+                <li><a href="react-tutorial.html">React</a></li>
+                <li><a href="editor.html" class="try-btn">Try Editor</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="tutorial-container">
+        <aside class="sidebar">
+            <h3>Tutorial Python</h3>
+            <ul>
+                <li><a href="#intro" class="active">Pengenalan Python</a></li>
+                <li><a href="#syntax">Sintaks</a></li>
+                <li><a href="#variables">Variabel</a></li>
+                <li><a href="#datatypes">Tipe Data</a></li>
+                <li><a href="#operators">Operator</a></li>
+                <li><a href="#conditions">Kondisi</a></li>
+                <li><a href="#loops">Loop</a></li>
+                <li><a href="#functions">Function</a></li>
+                <li><a href="#lists">List</a></li>
+                <li><a href="#dictionaries">Dictionary</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <h1 id="intro">Tutorial Python</h1>
+            <p>Python adalah bahasa pemrograman yang populer, mudah dipelajari, dan serbaguna. Python digunakan untuk web development, data science, machine learning, automation, dan banyak lagi.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Python</div>
+                <pre><code>print("Halo Dunia!")
+print("Python mudah dipelajari")</code></pre>
+            </div>
+
+            <a href="python-editor.html" class="try-button">Coba Python Editor →</a>
+
+            <h2 id="syntax">Sintaks Python</h2>
+            <p>Python menggunakan indentasi (spasi atau tab) untuk mendefinisikan blok kode. Tidak seperti bahasa lain yang menggunakan kurung kurawal.</p>
+
+            <div class="code-example">
+                <div class="code-header">Sintaks Dasar</div>
+                <pre><code># Ini adalah komentar
+print("Halo Dunia!")
+
+# Indentasi penting di Python
+if 5 > 2:
+    print("Lima lebih besar dari dua")</code></pre>
+            </div>
+
+            <h2 id="variables">Variabel Python</h2>
+            <p>Python tidak memerlukan deklarasi tipe variabel. Tipe ditentukan secara otomatis saat Anda assign nilai.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Variabel</div>
+                <pre><code>x = 5
+y = "John"
+z = 3.14
+
+print(x)
+print(y)
+print(z)
+
+# Multiple assignment
+a, b, c = "Apel", "Jeruk", "Mangga"</code></pre>
+            </div>
+
+            <h2 id="datatypes">Tipe Data Python</h2>
+            <p>Python memiliki berbagai tipe data built-in: string, integer, float, boolean, list, tuple, dictionary, dan lainnya.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Tipe Data</div>
+                <pre><code>x = "Halo"        # str
+y = 20           # int
+z = 20.5         # float
+a = True         # bool
+b = ["apel", "jeruk"]  # list
+c = ("apel", "jeruk")  # tuple
+d = {"nama": "John", "umur": 36}  # dict
+
+print(type(x))  # Output: &lt;class 'str'&gt;</code></pre>
+            </div>
+
+            <h2 id="operators">Operator Python</h2>
+            <p>Python mendukung operator aritmatika, comparison, logical, dan assignment.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Operator</div>
+                <pre><code># Operator Aritmatika
+x = 10 + 5   # 15
+y = 10 - 5   # 5
+z = 10 * 5   # 50
+a = 10 / 5   # 2.0
+b = 10 // 3  # 3 (floor division)
+c = 10 % 3   # 1 (modulus)
+d = 2 ** 3   # 8 (pangkat)
+
+# Operator Comparison
+print(5 == 5)   # True
+print(5 != 3)   # True
+print(5 > 3)    # True
+
+# Operator Logical
+print(True and False)  # False
+print(True or False)   # True
+print(not True)        # False</code></pre>
+            </div>
+
+            <h2 id="conditions">Kondisi Python</h2>
+            <p>Python mendukung kondisi logical standar: equals, not equals, greater than, less than, dll.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh If-Else</div>
+                <pre><code>a = 33
+b = 200
+
+if b > a:
+    print("b lebih besar dari a")
+elif a == b:
+    print("a sama dengan b")
+else:
+    print("a lebih besar dari b")
+
+# Ternary operator
+hasil = "Besar" if a > 10 else "Kecil"</code></pre>
+            </div>
+
+            <h2 id="loops">Loop Python</h2>
+            <p>Python memiliki dua jenis loop: for loop dan while loop.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Loop</div>
+                <pre><code># For Loop
+buah = ["apel", "jeruk", "mangga"]
+for x in buah:
+    print(x)
+
+# Range
+for i in range(5):
+    print(i)  # 0, 1, 2, 3, 4
+
+# While Loop
+i = 1
+while i < 6:
+    print(i)
+    i += 1</code></pre>
+            </div>
+
+            <h2 id="functions">Function Python</h2>
+            <p>Function didefinisikan menggunakan keyword def. Function dapat menerima parameter dan mengembalikan nilai.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Function</div>
+                <pre><code>def sapa(nama):
+    return f"Halo {nama}"
+
+print(sapa("John"))
+
+# Function dengan default parameter
+def tambah(a, b=10):
+    return a + b
+
+print(tambah(5))      # 15
+print(tambah(5, 3))   # 8
+
+# Lambda function
+kuadrat = lambda x: x ** 2
+print(kuadrat(5))     # 25</code></pre>
+            </div>
+
+            <h2 id="lists">List Python</h2>
+            <p>List adalah collection yang ordered, changeable, dan mengizinkan duplicate values.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh List</div>
+                <pre><code>buah = ["apel", "jeruk", "mangga"]
+
+print(buah[0])        # apel
+print(len(buah))      # 3
+
+# List methods
+buah.append("pisang")  # Tambah di akhir
+buah.insert(1, "anggur")  # Insert di index 1
+buah.remove("jeruk")   # Hapus item
+buah.pop()             # Hapus item terakhir
+buah.sort()            # Sort list
+
+# List comprehension
+angka = [x for x in range(10) if x % 2 == 0]
+print(angka)  # [0, 2, 4, 6, 8]</code></pre>
+            </div>
+
+            <h2 id="dictionaries">Dictionary Python</h2>
+            <p>Dictionary adalah collection yang unordered, changeable, dan indexed. Dictionary memiliki keys dan values.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Dictionary</div>
+                <pre><code>person = {
+    "nama": "John",
+    "umur": 36,
+    "kota": "Jakarta"
+}
+
+print(person["nama"])     # John
+print(person.get("umur")) # 36
+
+# Menambah/mengubah item
+person["email"] = "john@example.com"
+person["umur"] = 37
+
+# Dictionary methods
+print(person.keys())      # dict_keys(['nama', 'umur', 'kota', 'email'])
+print(person.values())    # dict_values(['John', 37, 'Jakarta', 'john@example.com'])
+
+# Loop dictionary
+for key, value in person.items():
+    print(f"{key}: {value}")</code></pre>
+            </div>
+
+            <div class="note">
+                <strong>Tips:</strong> Python sangat cocok untuk pemula karena sintaksnya yang sederhana dan mudah dibaca. Gunakan Python untuk automation, data analysis, web development, dan AI/ML.
+            </div>
+
+            <div class="nav-buttons">
+                <a href="js-tutorial.html">← Tutorial JavaScript</a>
+                <a href="php-tutorial.html">Tutorial PHP →</a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 LearnCode. Tutorial Pemrograman untuk Semua.</p>
+    </footer>
+</body>
+</html>

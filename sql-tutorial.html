@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial SQL - LearnCode</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">LearnCode</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="html-tutorial.html">HTML</a></li>
+                <li><a href="css-tutorial.html">CSS</a></li>
+                <li><a href="js-tutorial.html">JavaScript</a></li>
+                <li><a href="python-tutorial.html">Python</a></li>
+                <li><a href="php-tutorial.html">PHP</a></li>
+                <li><a href="react-tutorial.html">React</a></li>
+                <li><a href="typescript-tutorial.html">TypeScript</a></li>
+                <li><a href="java-tutorial.html">Java</a></li>
+                <li><a href="cpp-tutorial.html">C++</a></li>
+                <li><a href="sql-tutorial.html">SQL</a></li>
+                <li><a href="editor.html" class="try-btn">Try Editor</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="tutorial-container">
+        <aside class="sidebar">
+            <h3>Tutorial SQL</h3>
+            <ul>
+                <li><a href="#intro" class="active">Pengenalan SQL</a></li>
+                <li><a href="#select">SELECT</a></li>
+                <li><a href="#where">WHERE</a></li>
+                <li><a href="#insert">INSERT</a></li>
+                <li><a href="#update">UPDATE</a></li>
+                <li><a href="#delete">DELETE</a></li>
+                <li><a href="#joins">JOINS</a></li>
+                <li><a href="#groupby">GROUP BY</a></li>
+                <li><a href="#functions">Functions</a></li>
+                <li><a href="#create">CREATE TABLE</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <h1 id="intro">Tutorial SQL</h1>
+            <p>SQL (Structured Query Language) adalah bahasa standar untuk mengakses dan memanipulasi database. SQL digunakan untuk query, insert, update, dan delete data dari database.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh SQL</div>
+                <pre><code>SELECT * FROM users;
+SELECT name, email FROM users WHERE age > 18;</code></pre>
+            </div>
+
+            <a href="sql-editor.html" class="try-button">Coba SQL Editor →</a>
+
+            <h2 id="select">SELECT Statement</h2>
+            <p>SELECT statement digunakan untuk memilih data dari database. Data yang dikembalikan disimpan dalam result table.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh SELECT</div>
+                <pre><code>-- Select semua kolom
+SELECT * FROM customers;
+
+-- Select kolom tertentu
+SELECT name, email FROM customers;
+
+-- Select dengan DISTINCT (unique values)
+SELECT DISTINCT city FROM customers;
+
+-- Select dengan LIMIT
+SELECT * FROM customers LIMIT 10;
+
+-- Select dengan ORDER BY
+SELECT * FROM customers ORDER BY name ASC;
+SELECT * FROM customers ORDER BY age DESC;</code></pre>
+            </div>
+
+            <h2 id="where">WHERE Clause</h2>
+            <p>WHERE clause digunakan untuk filter records. WHERE clause hanya mengembalikan records yang memenuhi kondisi tertentu.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh WHERE</div>
+                <pre><code>-- WHERE dengan comparison operator
+SELECT * FROM customers WHERE age > 18;
+SELECT * FROM customers WHERE city = 'Jakarta';
+
+-- WHERE dengan AND, OR, NOT
+SELECT * FROM customers 
+WHERE age > 18 AND city = 'Jakarta';
+
+SELECT * FROM customers 
+WHERE city = 'Jakarta' OR city = 'Bandung';
+
+SELECT * FROM customers 
+WHERE NOT city = 'Jakarta';
+
+-- WHERE dengan BETWEEN
+SELECT * FROM products 
+WHERE price BETWEEN 10 AND 50;
+
+-- WHERE dengan IN
+SELECT * FROM customers 
+WHERE city IN ('Jakarta', 'Bandung', 'Surabaya');
+
+-- WHERE dengan LIKE (pattern matching)
+SELECT * FROM customers WHERE name LIKE 'J%';
+SELECT * FROM customers WHERE email LIKE '%@gmail.com';</code></pre>
+            </div>
+
+            <h2 id="insert">INSERT Statement</h2>
+            <p>INSERT INTO statement digunakan untuk menambahkan records baru ke dalam table.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh INSERT</div>
+                <pre><code>-- Insert dengan specify kolom
+INSERT INTO customers (name, email, age, city)
+VALUES ('John Doe', 'john@example.com', 30, 'Jakarta');
+
+-- Insert multiple rows
+INSERT INTO customers (name, email, age, city)
+VALUES 
+    ('Jane Smith', 'jane@example.com', 25, 'Bandung'),
+    ('Bob Johnson', 'bob@example.com', 35, 'Surabaya'),
+    ('Alice Brown', 'alice@example.com', 28, 'Jakarta');
+
+-- Insert tanpa specify kolom (harus sesuai urutan)
+INSERT INTO customers
+VALUES (1, 'John Doe', 'john@example.com', 30, 'Jakarta');</code></pre>
+            </div>
+
+            <h2 id="update">UPDATE Statement</h2>
+            <p>UPDATE statement digunakan untuk memodifikasi records yang sudah ada dalam table.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh UPDATE</div>
+                <pre><code>-- Update single record
+UPDATE customers
+SET email = 'newemail@example.com'
+WHERE id = 1;
+
+-- Update multiple columns
+UPDATE customers
+SET email = 'john.new@example.com', age = 31
+WHERE name = 'John Doe';
+
+-- Update multiple records
+UPDATE customers
+SET city = 'Jakarta'
+WHERE age > 25;
+
+-- Update semua records (hati-hati!)
+UPDATE customers
+SET status = 'active';</code></pre>
+            </div>
+
+            <h2 id="delete">DELETE Statement</h2>
+            <p>DELETE statement digunakan untuk menghapus records dari table.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh DELETE</div>
+                <pre><code>-- Delete specific record
+DELETE FROM customers WHERE id = 1;
+
+-- Delete multiple records
+DELETE FROM customers WHERE age < 18;
+
+-- Delete semua records (hati-hati!)
+DELETE FROM customers;
+
+-- Lebih aman dengan LIMIT
+DELETE FROM customers WHERE age < 18 LIMIT 10;</code></pre>
+            </div>
+
+            <h2 id="joins">JOINS</h2>
+            <p>JOIN clause digunakan untuk menggabungkan rows dari dua atau lebih tables berdasarkan kolom yang related.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh JOINS</div>
+                <pre><code>-- INNER JOIN (return matching records)
+SELECT orders.id, customers.name, orders.amount
+FROM orders
+INNER JOIN customers ON orders.customer_id = customers.id;
+
+-- LEFT JOIN (return all from left table)
+SELECT customers.name, orders.amount
+FROM customers
+LEFT JOIN orders ON customers.id = orders.customer_id;
+
+-- RIGHT JOIN (return all from right table)
+SELECT customers.name, orders.amount
+FROM customers
+RIGHT JOIN orders ON customers.id = orders.customer_id;
+
+-- FULL OUTER JOIN (return all when match in either table)
+SELECT customers.name, orders.amount
+FROM customers
+FULL OUTER JOIN orders ON customers.id = orders.customer_id;
+
+-- Self JOIN
+SELECT A.name AS Customer1, B.name AS Customer2, A.city
+FROM customers A, customers B
+WHERE A.id &lt;&gt; B.id AND A.city = B.city;</code></pre>
+            </div>
+
+            <h2 id="groupby">GROUP BY</h2>
+            <p>GROUP BY statement mengelompokkan rows yang memiliki nilai yang sama. Sering digunakan dengan aggregate functions.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh GROUP BY</div>
+                <pre><code>-- COUNT
+SELECT city, COUNT(*) as total
+FROM customers
+GROUP BY city;
+
+-- SUM
+SELECT customer_id, SUM(amount) as total_spent
+FROM orders
+GROUP BY customer_id;
+
+-- AVG
+SELECT city, AVG(age) as average_age
+FROM customers
+GROUP BY city;
+
+-- GROUP BY dengan HAVING (filter groups)
+SELECT city, COUNT(*) as total
+FROM customers
+GROUP BY city
+HAVING COUNT(*) > 5;
+
+-- Multiple GROUP BY
+SELECT city, age, COUNT(*) as total
+FROM customers
+GROUP BY city, age
+ORDER BY city, age;</code></pre>
+            </div>
+
+            <h2 id="functions">Aggregate Functions</h2>
+            <p>Aggregate functions melakukan kalkulasi pada set of values dan mengembalikan single value.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Functions</div>
+                <pre><code>-- COUNT - menghitung jumlah rows
+SELECT COUNT(*) FROM customers;
+SELECT COUNT(DISTINCT city) FROM customers;
+
+-- SUM - menjumlahkan values
+SELECT SUM(amount) FROM orders;
+
+-- AVG - menghitung rata-rata
+SELECT AVG(age) FROM customers;
+
+-- MIN dan MAX
+SELECT MIN(price) FROM products;
+SELECT MAX(price) FROM products;
+
+-- String functions
+SELECT UPPER(name) FROM customers;
+SELECT LOWER(email) FROM customers;
+SELECT CONCAT(first_name, ' ', last_name) as full_name FROM customers;
+SELECT LENGTH(name) FROM customers;
+
+-- Date functions
+SELECT NOW();
+SELECT CURDATE();
+SELECT DATE_FORMAT(created_at, '%Y-%m-%d') FROM orders;</code></pre>
+            </div>
+
+            <h2 id="create">CREATE TABLE</h2>
+            <p>CREATE TABLE statement digunakan untuk membuat table baru dalam database.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh CREATE TABLE</div>
+                <pre><code>-- Create table basic
+CREATE TABLE customers (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE,
+    age INT,
+    city VARCHAR(50),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Create table dengan foreign key
+CREATE TABLE orders (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    customer_id INT,
+    amount DECIMAL(10, 2),
+    order_date DATE,
+    FOREIGN KEY (customer_id) REFERENCES customers(id)
+);
+
+-- ALTER TABLE (modify existing table)
+ALTER TABLE customers ADD phone VARCHAR(20);
+ALTER TABLE customers DROP COLUMN phone;
+ALTER TABLE customers MODIFY COLUMN age INT NOT NULL;
+
+-- DROP TABLE (delete table)
+DROP TABLE IF EXISTS orders;</code></pre>
+            </div>
+
+            <div class="note">
+                <strong>Keamanan:</strong> Selalu gunakan prepared statements atau parameterized queries untuk mencegah SQL injection. Jangan pernah concatenate user input langsung ke SQL query.
+            </div>
+
+            <div class="nav-buttons">
+                <a href="cpp-tutorial.html">← Tutorial C++</a>
+                <a href="index.html">Home →</a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 LearnCode. Tutorial Pemrograman untuk Semua.</p>
+    </footer>
+</body>
+</html>

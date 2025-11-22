@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial C++ - LearnCode</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">LearnCode</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="html-tutorial.html">HTML</a></li>
+                <li><a href="css-tutorial.html">CSS</a></li>
+                <li><a href="js-tutorial.html">JavaScript</a></li>
+                <li><a href="python-tutorial.html">Python</a></li>
+                <li><a href="php-tutorial.html">PHP</a></li>
+                <li><a href="react-tutorial.html">React</a></li>
+                <li><a href="typescript-tutorial.html">TypeScript</a></li>
+                <li><a href="java-tutorial.html">Java</a></li>
+                <li><a href="cpp-tutorial.html">C++</a></li>
+                <li><a href="sql-tutorial.html">SQL</a></li>
+                <li><a href="editor.html" class="try-btn">Try Editor</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="tutorial-container">
+        <aside class="sidebar">
+            <h3>Tutorial C++</h3>
+            <ul>
+                <li><a href="#intro" class="active">Pengenalan C++</a></li>
+                <li><a href="#syntax">Sintaks</a></li>
+                <li><a href="#variables">Variabel</a></li>
+                <li><a href="#datatypes">Tipe Data</a></li>
+                <li><a href="#operators">Operator</a></li>
+                <li><a href="#conditions">Kondisi</a></li>
+                <li><a href="#loops">Loop</a></li>
+                <li><a href="#functions">Functions</a></li>
+                <li><a href="#pointers">Pointers</a></li>
+                <li><a href="#oop">OOP</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <h1 id="intro">Tutorial C++</h1>
+            <p>C++ adalah bahasa pemrograman yang powerful, high-performance, dan object-oriented. C++ digunakan untuk system programming, game development, dan aplikasi yang membutuhkan performa tinggi.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh C++</div>
+                <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "Halo Dunia!" &lt;&lt; endl;
+    return 0;
+}</code></pre>
+            </div>
+
+            <a href="cpp-editor.html" class="try-button">Coba C++ Editor →</a>
+
+            <h2 id="syntax">Sintaks C++</h2>
+            <p>Program C++ dimulai dengan #include directives dan function main(). Setiap statement diakhiri dengan semicolon.</p>
+
+            <div class="code-example">
+                <div class="code-header">Sintaks Dasar</div>
+                <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    // Komentar single line
+    cout &lt;&lt; "Halo Dunia!" &lt;&lt; endl;
+    
+    /* Komentar
+       multi line */
+    
+    return 0;
+}</code></pre>
+            </div>
+
+            <h2 id="variables">Variabel C++</h2>
+            <p>Variabel adalah container untuk menyimpan data. C++ adalah strongly typed language.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Variabel</div>
+                <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    // Deklarasi dan inisialisasi
+    int angka = 10;
+    double harga = 19.99;
+    char huruf = 'A';
+    string nama = "John";
+    bool isActive = true;
+    
+    // Konstanta
+    const double PI = 3.14159;
+    
+    // Multiple declaration
+    int x = 5, y = 10, z = 15;
+    
+    cout &lt;&lt; nama &lt;&lt; endl;
+    
+    return 0;
+}</code></pre>
+            </div>
+
+            <h2 id="datatypes">Tipe Data C++</h2>
+            <p>C++ memiliki berbagai tipe data built-in: int, float, double, char, bool, dan string.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Tipe Data</div>
+                <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    // Numeric types
+    int myInt = 100;
+    float myFloat = 5.75f;
+    double myDouble = 19.99;
+    
+    // Character types
+    char myChar = 'A';
+    string myString = "Hello";
+    
+    // Boolean
+    bool myBool = true;
+    
+    // Type sizes
+    cout &lt;&lt; "Size of int: " &lt;&lt; sizeof(int) &lt;&lt; endl;
+    cout &lt;&lt; "Size of double: " &lt;&lt; sizeof(double) &lt;&lt; endl;
+    
+    return 0;
+}</code></pre>
+            </div>
+
+            <h2 id="operators">Operator C++</h2>
+            <p>C++ mendukung berbagai operator: arithmetic, assignment, comparison, logical, dan bitwise.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Operator</div>
+                <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    // Arithmetic operators
+    int a = 10 + 5;   // 15
+    int b = 10 - 5;   // 5
+    int c = 10 * 5;   // 50
+    int d = 10 / 5;   // 2
+    int e = 10 % 3;   // 1
+    
+    // Increment/Decrement
+    int x = 5;
+    x++;  // 6
+    x--;  // 5
+    
+    // Comparison operators
+    cout &lt;&lt; (5 == 5) &lt;&lt; endl;   // 1 (true)
+    cout &lt;&lt; (5 != 3) &lt;&lt; endl;   // 1 (true)
+    cout &lt;&lt; (5 > 3) &lt;&lt; endl;    // 1 (true)
+    
+    // Logical operators
+    cout &lt;&lt; (true && false) &lt;&lt; endl;  // 0 (false)
+    cout &lt;&lt; (true || false) &lt;&lt; endl;  // 1 (true)
+    cout &lt;&lt; (!true) &lt;&lt; endl;          // 0 (false)
+    
+    return 0;
+}</code></pre>
+            </div>
+
+            <h2 id="conditions">Kondisi C++</h2>
+            <p>C++ mendukung kondisi dengan if, else if, else, dan switch statements.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh If-Else</div>
+                <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int time = 20;
+    
+    if (time < 10) {
+        cout &lt;&lt; "Selamat pagi" &lt;&lt; endl;
+    } else if (time < 20) {
+        cout &lt;&lt; "Selamat siang" &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; "Selamat malam" &lt;&lt; endl;
+    }
+    
+    // Ternary operator
+    string result = (time < 18) ? "Siang" : "Malam";
+    
+    // Switch statement
+    int day = 4;
+    switch (day) {
+        case 1:
+            cout &lt;&lt; "Senin" &lt;&lt; endl;
+            break;
+        case 2:
+            cout &lt;&lt; "Selasa" &lt;&lt; endl;
+            break;
+        default:
+            cout &lt;&lt; "Hari lain" &lt;&lt; endl;
+    }
+    
+    return 0;
+}</code></pre>
+            </div>
+
+            <h2 id="loops">Loop C++</h2>
+            <p>C++ memiliki beberapa jenis loop: for, while, dan do-while.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Loop</div>
+                <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    // For loop
+    for (int i = 0; i < 5; i++) {
+        cout &lt;&lt; i &lt;&lt; endl;
+    }
+    
+    // While loop
+    int i = 0;
+    while (i < 5) {
+        cout &lt;&lt; i &lt;&lt; endl;
+        i++;
+    }
+    
+    // Do-While loop
+    int j = 0;
+    do {
+        cout &lt;&lt; j &lt;&lt; endl;
+        j++;
+    } while (j < 5);
+    
+    // Range-based for loop (C++11)
+    int numbers[] = {1, 2, 3, 4, 5};
+    for (int num : numbers) {
+        cout &lt;&lt; num &lt;&lt; endl;
+    }
+    
+    return 0;
+}</code></pre>
+            </div>
+
+            <h2 id="functions">Functions C++</h2>
+            <p>Function adalah blok kode yang melakukan tugas tertentu. Function dapat menerima parameter dan mengembalikan nilai.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Functions</div>
+                <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+// Function declaration
+void greet();
+int add(int a, int b);
+
+int main() {
+    greet();
+    int result = add(5, 3);
+    cout &lt;&lt; "Result: " &lt;&lt; result &lt;&lt; endl;
+    return 0;
+}
+
+// Function definition
+void greet() {
+    cout &lt;&lt; "Halo!" &lt;&lt; endl;
+}
+
+int add(int a, int b) {
+    return a + b;
+}
+
+// Function overloading
+int multiply(int a, int b) {
+    return a * b;
+}
+
+double multiply(double a, double b) {
+    return a * b;
+}
+
+// Default parameters
+void display(string msg = "Hello") {
+    cout &lt;&lt; msg &lt;&lt; endl;
+}</code></pre>
+            </div>
+
+            <h2 id="pointers">Pointers C++</h2>
+            <p>Pointer adalah variabel yang menyimpan memory address dari variabel lain. Pointers adalah fitur powerful di C++.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Pointers</div>
+                <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    // Pointer declaration
+    int num = 10;
+    int* ptr = &num;  // ptr menyimpan address dari num
+    
+    cout &lt;&lt; "Value: " &lt;&lt; num &lt;&lt; endl;
+    cout &lt;&lt; "Address: " &lt;&lt; &num &lt;&lt; endl;
+    cout &lt;&lt; "Pointer: " &lt;&lt; ptr &lt;&lt; endl;
+    cout &lt;&lt; "Value via pointer: " &lt;&lt; *ptr &lt;&lt; endl;
+    
+    // Mengubah value via pointer
+    *ptr = 20;
+    cout &lt;&lt; "New value: " &lt;&lt; num &lt;&lt; endl;
+    
+    // Array dan pointer
+    int arr[] = {1, 2, 3, 4, 5};
+    int* p = arr;
+    
+    for (int i = 0; i < 5; i++) {
+        cout &lt;&lt; *(p + i) &lt;&lt; endl;
+    }
+    
+    return 0;
+}</code></pre>
+            </div>
+
+            <h2 id="oop">Object-Oriented Programming</h2>
+            <p>C++ mendukung OOP dengan class, object, inheritance, polymorphism, dan encapsulation.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh OOP</div>
+                <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+// Class definition
+class Person {
+private:
+    string name;
+    int age;
+
+public:
+    // Constructor
+    Person(string n, int a) {
+        name = n;
+        age = a;
+    }
+    
+    // Getter
+    string getName() {
+        return name;
+    }
+    
+    // Method
+    void greet() {
+        cout &lt;&lt; "Halo, nama saya " &lt;&lt; name &lt;&lt; endl;
+    }
+};
+
+// Inheritance
+class Employee : public Person {
+private:
+    double salary;
+
+public:
+    Employee(string n, int a, double s) : Person(n, a) {
+        salary = s;
+    }
+    
+    double getSalary() {
+        return salary;
+    }
+};
+
+int main() {
+    Person person("John", 30);
+    person.greet();
+    
+    Employee emp("Jane", 25, 50000);
+    emp.greet();
+    cout &lt;&lt; "Salary: " &lt;&lt; emp.getSalary() &lt;&lt; endl;
+    
+    return 0;
+}</code></pre>
+            </div>
+
+            <div class="note">
+                <strong>Tips:</strong> C++ memberikan kontrol penuh atas memory management. Gunakan smart pointers (unique_ptr, shared_ptr) untuk memory management yang lebih aman di C++11 dan yang lebih baru.
+            </div>
+
+            <div class="nav-buttons">
+                <a href="java-tutorial.html">← Tutorial Java</a>
+                <a href="sql-tutorial.html">Tutorial SQL →</a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 LearnCode. Tutorial Pemrograman untuk Semua.</p>
+    </footer>
+</body>
+</html>

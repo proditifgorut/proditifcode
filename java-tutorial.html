@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Java - LearnCode</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">LearnCode</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="html-tutorial.html">HTML</a></li>
+                <li><a href="css-tutorial.html">CSS</a></li>
+                <li><a href="js-tutorial.html">JavaScript</a></li>
+                <li><a href="python-tutorial.html">Python</a></li>
+                <li><a href="php-tutorial.html">PHP</a></li>
+                <li><a href="react-tutorial.html">React</a></li>
+                <li><a href="typescript-tutorial.html">TypeScript</a></li>
+                <li><a href="java-tutorial.html">Java</a></li>
+                <li><a href="cpp-tutorial.html">C++</a></li>
+                <li><a href="sql-tutorial.html">SQL</a></li>
+                <li><a href="editor.html" class="try-btn">Try Editor</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="tutorial-container">
+        <aside class="sidebar">
+            <h3>Tutorial Java</h3>
+            <ul>
+                <li><a href="#intro" class="active">Pengenalan Java</a></li>
+                <li><a href="#syntax">Sintaks</a></li>
+                <li><a href="#variables">Variabel</a></li>
+                <li><a href="#datatypes">Tipe Data</a></li>
+                <li><a href="#operators">Operator</a></li>
+                <li><a href="#conditions">Kondisi</a></li>
+                <li><a href="#loops">Loop</a></li>
+                <li><a href="#methods">Methods</a></li>
+                <li><a href="#oop">OOP</a></li>
+                <li><a href="#collections">Collections</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <h1 id="intro">Tutorial Java</h1>
+            <p>Java adalah bahasa pemrograman yang populer, object-oriented, dan platform-independent. Java digunakan untuk aplikasi desktop, web, mobile (Android), dan enterprise.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Java</div>
+                <pre><code>public class Main {
+    public static void main(String[] args) {
+        System.out.println("Halo Dunia!");
+    }
+}</code></pre>
+            </div>
+
+            <a href="java-editor.html" class="try-button">Coba Java Editor →</a>
+
+            <h2 id="syntax">Sintaks Java</h2>
+            <p>Setiap aplikasi Java harus memiliki class dan method main(). Java adalah case-sensitive dan setiap statement harus diakhiri dengan semicolon.</p>
+
+            <div class="code-example">
+                <div class="code-header">Sintaks Dasar</div>
+                <pre><code>public class HelloWorld {
+    // Method main adalah entry point
+    public static void main(String[] args) {
+        // Print ke console
+        System.out.println("Halo Dunia!");
+        
+        // Komentar single line
+        /* Komentar
+           multi line */
+    }
+}</code></pre>
+            </div>
+
+            <h2 id="variables">Variabel Java</h2>
+            <p>Variabel adalah container untuk menyimpan data. Java adalah strongly typed language, jadi Anda harus mendeklarasikan tipe variabel.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Variabel</div>
+                <pre><code>public class Variables {
+    public static void main(String[] args) {
+        // Deklarasi dan inisialisasi
+        int angka = 10;
+        double harga = 19.99;
+        char huruf = 'A';
+        String nama = "John";
+        boolean isActive = true;
+        
+        // Final variable (konstanta)
+        final double PI = 3.14159;
+        
+        // Multiple declaration
+        int x = 5, y = 10, z = 15;
+        
+        System.out.println(nama);
+    }
+}</code></pre>
+            </div>
+
+            <h2 id="datatypes">Tipe Data Java</h2>
+            <p>Java memiliki dua kategori tipe data: primitive types dan reference types.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Tipe Data</div>
+                <pre><code>public class DataTypes {
+    public static void main(String[] args) {
+        // Primitive types
+        byte myByte = 100;        // -128 to 127
+        short myShort = 5000;     // -32,768 to 32,767
+        int myInt = 100000;       // -2^31 to 2^31-1
+        long myLong = 15000000000L; // -2^63 to 2^63-1
+        
+        float myFloat = 5.75f;    // 6-7 decimal digits
+        double myDouble = 19.99;  // 15 decimal digits
+        
+        boolean myBool = true;    // true or false
+        char myChar = 'A';        // single character
+        
+        // Reference types
+        String myString = "Hello World";
+        int[] myArray = {1, 2, 3, 4, 5};
+        
+        // Type casting
+        int num = 9;
+        double numDouble = num;  // Automatic casting
+        
+        double d = 9.78;
+        int i = (int) d;  // Manual casting
+    }
+}</code></pre>
+            </div>
+
+            <h2 id="operators">Operator Java</h2>
+            <p>Java mendukung berbagai operator: arithmetic, assignment, comparison, logical, dan bitwise.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Operator</div>
+                <pre><code>public class Operators {
+    public static void main(String[] args) {
+        // Arithmetic operators
+        int a = 10 + 5;   // 15
+        int b = 10 - 5;   // 5
+        int c = 10 * 5;   // 50
+        int d = 10 / 5;   // 2
+        int e = 10 % 3;   // 1 (modulus)
+        
+        // Increment/Decrement
+        int x = 5;
+        x++;  // x = 6
+        x--;  // x = 5
+        
+        // Comparison operators
+        System.out.println(5 == 5);   // true
+        System.out.println(5 != 3);   // true
+        System.out.println(5 > 3);    // true
+        
+        // Logical operators
+        System.out.println(true && false);  // false
+        System.out.println(true || false);  // true
+        System.out.println(!true);          // false
+        
+        // Assignment operators
+        int num = 10;
+        num += 5;  // num = num + 5
+        num -= 3;  // num = num - 3
+    }
+}</code></pre>
+            </div>
+
+            <h2 id="conditions">Kondisi Java</h2>
+            <p>Java mendukung kondisi logical dengan if, else if, else, dan switch statements.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh If-Else</div>
+                <pre><code>public class Conditions {
+    public static void main(String[] args) {
+        int time = 20;
+        
+        if (time < 10) {
+            System.out.println("Selamat pagi");
+        } else if (time < 20) {
+            System.out.println("Selamat siang");
+        } else {
+            System.out.println("Selamat malam");
+        }
+        
+        // Ternary operator
+        String result = (time < 18) ? "Siang" : "Malam";
+        
+        // Switch statement
+        int day = 4;
+        switch (day) {
+            case 1:
+                System.out.println("Senin");
+                break;
+            case 2:
+                System.out.println("Selasa");
+                break;
+            case 3:
+                System.out.println("Rabu");
+                break;
+            default:
+                System.out.println("Hari lain");
+        }
+    }
+}</code></pre>
+            </div>
+
+            <h2 id="loops">Loop Java</h2>
+            <p>Java memiliki beberapa jenis loop: for, while, do-while, dan enhanced for loop.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Loop</div>
+                <pre><code>public class Loops {
+    public static void main(String[] args) {
+        // For loop
+        for (int i = 0; i < 5; i++) {
+            System.out.println(i);
+        }
+        
+        // While loop
+        int i = 0;
+        while (i < 5) {
+            System.out.println(i);
+            i++;
+        }
+        
+        // Do-While loop
+        int j = 0;
+        do {
+            System.out.println(j);
+            j++;
+        } while (j < 5);
+        
+        // Enhanced for loop (for-each)
+        String[] cars = {"Volvo", "BMW", "Ford"};
+        for (String car : cars) {
+            System.out.println(car);
+        }
+        
+        // Break and Continue
+        for (int k = 0; k < 10; k++) {
+            if (k == 4) {
+                break;  // Exit loop
+            }
+            if (k == 2) {
+                continue;  // Skip iteration
+            }
+            System.out.println(k);
+        }
+    }
+}</code></pre>
+            </div>
+
+            <h2 id="methods">Methods Java</h2>
+            <p>Method adalah blok kode yang hanya berjalan ketika dipanggil. Method digunakan untuk melakukan aksi tertentu.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Methods</div>
+                <pre><code>public class Methods {
+    // Method tanpa parameter
+    static void greet() {
+        System.out.println("Halo!");
+    }
+    
+    // Method dengan parameter
+    static void greetPerson(String name) {
+        System.out.println("Halo " + name);
+    }
+    
+    // Method dengan return value
+    static int add(int a, int b) {
+        return a + b;
+    }
+    
+    // Method overloading
+    static int multiply(int a, int b) {
+        return a * b;
+    }
+    
+    static double multiply(double a, double b) {
+        return a * b;
+    }
+    
+    public static void main(String[] args) {
+        greet();
+        greetPerson("John");
+        
+        int sum = add(5, 3);
+        System.out.println("Sum: " + sum);
+        
+        System.out.println(multiply(5, 3));
+        System.out.println(multiply(5.5, 3.2));
+    }
+}</code></pre>
+            </div>
+
+            <h2 id="oop">Object-Oriented Programming</h2>
+            <p>Java adalah bahasa OOP. OOP membuat kode lebih mudah dipahami, maintain, dan reusable.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh OOP</div>
+                <pre><code>// Class dan Object
+class Person {
+    // Attributes
+    private String name;
+    private int age;
+    
+    // Constructor
+    public Person(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+    
+    // Getter
+    public String getName() {
+        return name;
+    }
+    
+    // Setter
+    public void setName(String name) {
+        this.name = name;
+    }
+    
+    // Method
+    public void greet() {
+        System.out.println("Halo, nama saya " + name);
+    }
+}
+
+// Inheritance
+class Employee extends Person {
+    private double salary;
+    
+    public Employee(String name, int age, double salary) {
+        super(name, age);
+        this.salary = salary;
+    }
+    
+    public double getSalary() {
+        return salary;
+    }
+}
+
+// Main class
+public class Main {
+    public static void main(String[] args) {
+        Person person = new Person("John", 30);
+        person.greet();
+        
+        Employee emp = new Employee("Jane", 25, 50000);
+        emp.greet();
+        System.out.println("Salary: " + emp.getSalary());
+    }
+}</code></pre>
+            </div>
+
+            <h2 id="collections">Collections</h2>
+            <p>Java Collections Framework menyediakan architecture untuk menyimpan dan memanipulasi group of objects.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Collections</div>
+                <pre><code>import java.util.*;
+
+public class Collections {
+    public static void main(String[] args) {
+        // ArrayList
+        ArrayList&lt;String&gt; cars = new ArrayList&lt;String&gt;();
+        cars.add("Volvo");
+        cars.add("BMW");
+        cars.add("Ford");
+        System.out.println(cars.get(0));
+        cars.remove(0);
+        cars.size();
+        
+        // HashMap
+        HashMap&lt;String, Integer&gt; ages = new HashMap&lt;String, Integer&gt;();
+        ages.put("John", 30);
+        ages.put("Jane", 25);
+        System.out.println(ages.get("John"));
+        
+        // HashSet (no duplicates)
+        HashSet&lt;String&gt; set = new HashSet&lt;String&gt;();
+        set.add("Apple");
+        set.add("Banana");
+        set.add("Apple");  // Tidak akan ditambahkan
+        
+        // Iterating
+        for (String car : cars) {
+            System.out.println(car);
+        }
+        
+        // Lambda with forEach
+        cars.forEach(car -> System.out.println(car));
+    }
+}</code></pre>
+            </div>
+
+            <div class="note">
+                <strong>Tips:</strong> Java menggunakan JVM (Java Virtual Machine) yang membuatnya platform-independent. "Write once, run anywhere" adalah motto Java.
+            </div>
+
+            <div class="nav-buttons">
+                <a href="typescript-tutorial.html">← Tutorial TypeScript</a>
+                <a href="cpp-tutorial.html">Tutorial C++ →</a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 LearnCode. Tutorial Pemrograman untuk Semua.</p>
+    </footer>
+</body>
+</html>

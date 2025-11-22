@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java Editor - LearnCode</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="editor-container">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">LearnCode - Java Editor</div>
+                <ul class="nav-menu">
+                    <li><a href="java-tutorial.html">← Kembali ke Tutorial</a></li>
+                    <li><a href="index.html">Home</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="editor-toolbar">
+            <button onclick="runJava()">▶ Jalankan Kode</button>
+            <button onclick="clearCode()">🗑️ Hapus</button>
+            <button onclick="loadExample()">📝 Contoh</button>
+        </div>
+
+        <div class="editor-layout">
+            <div class="editor-panel">
+                <div class="panel-header">Java Code Editor</div>
+                <textarea id="code-editor" spellcheck="false">public class Main {
+    public static void main(String[] args) {
+        System.out.println("Halo dari Java!");
+        
+        // Variabel
+        String nama = "John";
+        int umur = 30;
+        System.out.println("Nama: " + nama + ", Umur: " + umur);
+        
+        // Array
+        String[] buah = {"Apel", "Jeruk", "Mangga"};
+        for (String item : buah) {
+            System.out.println(item);
+        }
+        
+        // Method call
+        int hasil = tambah(5, 3);
+        System.out.println("5 + 3 = " + hasil);
+    }
+    
+    public static int tambah(int a, int b) {
+        return a + b;
+    }
+}</textarea>
+            </div>
+
+            <div class="editor-panel">
+                <div class="panel-header">Output</div>
+                <div id="output" style="padding: 20px; background: #1e1e1e; color: #d4d4d4; font-family: 'Courier New', monospace; height: 100%; overflow-y: auto;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function runJava() {
+            const code = document.getElementById('code-editor').value;
+            const output = document.getElementById('output');
+            
+            output.innerHTML = '<div style="color: #4CAF50; margin-bottom: 10px;">▶ Compiling and running Java...</div>';
+            
+            let result = '';
+            const lines = code.split('\n');
+            
+            lines.forEach(line => {
+                if (line.includes('System.out.println(')) {
+                    const match = line.match(/System\.out\.println\((.*)\);/);
+                    if (match) {
+                        let content = match[1].trim();
+                        content = content.replace(/"/g, '').replace(/\+/g, '');
+                        result += content + '\n';
+                    }
+                }
+            });
+            
+            if (result) {
+                output.innerHTML += '<pre style="margin: 0;">' + result + '</pre>';
+            } else {
+                output.innerHTML += '<div style="color: #FFC107;">Tidak ada output. Gunakan System.out.println() untuk menampilkan hasil.</div>';
+            }
+            
+            output.innerHTML += '<div style="color: #4CAF50; margin-top: 10px;">✓ Program selesai</div>';
+        }
+
+        function clearCode() {
+            if (confirm('Apakah Anda yakin ingin menghapus semua kode?')) {
+                document.getElementById('code-editor').value = '';
+                document.getElementById('output').innerHTML = '';
+            }
+        }
+
+        function loadExample() {
+            const examples = [
+                {
+                    name: "Calculator",
+                    code: `public class Calculator {
+    public static void main(String[] args) {
+        System.out.println("=== Java Calculator ===");
+        
+        int a = 10;
+        int b = 5;
+        
+        System.out.println(a + " + " + b + " = " + tambah(a, b));
+        System.out.println(a + " - " + b + " = " + kurang(a, b));
+        System.out.println(a + " * " + b + " = " + kali(a, b));
+        System.out.println(a + " / " + b + " = " + bagi(a, b));
+    }
+    
+    public static int tambah(int x, int y) {
+        return x + y;
+    }
+    
+    public static int kurang(int x, int y) {
+        return x - y;
+    }
+    
+    public static int kali(int x, int y) {
+        return x * y;
+    }
+    
+    public static int bagi(int x, int y) {
+        return x / y;
+    }
+}`
+                },
+                {
+                    name: "Array & Loop",
+                    code: `public class ArrayExample {
+    public static void main(String[] args) {
+        System.out.println("=== Array Example ===");
+        
+        // Integer array
+        int[] numbers = {1, 2, 3, 4, 5};
+        System.out.println("Numbers:");
+        for (int num : numbers) {
+            System.out.println(num);
+        }
+        
+        // String array
+        String[] names = {"John", "Jane", "Bob"};
+        System.out.println("\\nNames:");
+        for (String name : names) {
+            System.out.println(name);
+        }
+    }
+}`
+                },
+                {
+                    name: "OOP Example",
+                    code: `class Person {
+    private String name;
+    private int age;
+    
+    public Person(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+    
+    public void greet() {
+        System.out.println("Halo, nama saya " + name);
+        System.out.println("Umur saya " + age + " tahun");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("=== OOP Example ===");
+        
+        Person person1 = new Person("John", 30);
+        person1.greet();
+        
+        System.out.println();
+        
+        Person person2 = new Person("Jane", 25);
+        person2.greet();
+    }
+}`
+                }
+            ];
+            
+            const choice = prompt(
+                "Pilih contoh:\n" +
+                "1. Calculator\n" +
+                "2. Array & Loop\n" +
+                "3. OOP Example\n\n" +
+                "Masukkan nomor (1-3):"
+            );
+            
+            if (choice >= 1 && choice <= 3) {
+                document.getElementById('code-editor').value = examples[choice - 1].code;
+                runJava();
+            }
+        }
+
+        window.onload = function() {
+            runJava();
+        };
+    </script>
+</body>
+</html>

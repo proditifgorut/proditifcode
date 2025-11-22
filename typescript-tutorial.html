@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial TypeScript - LearnCode</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">LearnCode</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="html-tutorial.html">HTML</a></li>
+                <li><a href="css-tutorial.html">CSS</a></li>
+                <li><a href="js-tutorial.html">JavaScript</a></li>
+                <li><a href="python-tutorial.html">Python</a></li>
+                <li><a href="php-tutorial.html">PHP</a></li>
+                <li><a href="react-tutorial.html">React</a></li>
+                <li><a href="typescript-tutorial.html">TypeScript</a></li>
+                <li><a href="java-tutorial.html">Java</a></li>
+                <li><a href="cpp-tutorial.html">C++</a></li>
+                <li><a href="sql-tutorial.html">SQL</a></li>
+                <li><a href="editor.html" class="try-btn">Try Editor</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="tutorial-container">
+        <aside class="sidebar">
+            <h3>Tutorial TypeScript</h3>
+            <ul>
+                <li><a href="#intro" class="active">Pengenalan TS</a></li>
+                <li><a href="#setup">Setup & Install</a></li>
+                <li><a href="#types">Types</a></li>
+                <li><a href="#interfaces">Interfaces</a></li>
+                <li><a href="#classes">Classes</a></li>
+                <li><a href="#generics">Generics</a></li>
+                <li><a href="#enums">Enums</a></li>
+                <li><a href="#functions">Functions</a></li>
+                <li><a href="#modules">Modules</a></li>
+                <li><a href="#decorators">Decorators</a></li>
+                <li><a href="#utility">Utility Types</a></li>
+                <li><a href="#advanced">Advanced Types</a></li>
+                <li><a href="#async">Async/Await</a></li>
+                <li><a href="#realworld">Real World Example</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <h1 id="intro">Tutorial TypeScript</h1>
+            <p>TypeScript adalah superset dari JavaScript yang menambahkan static typing. TypeScript dikompilasi menjadi JavaScript dan dapat berjalan di mana saja JavaScript berjalan.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh TypeScript</div>
+                <pre><code>let message: string = "Halo TypeScript!";
+let count: number = 42;
+let isActive: boolean = true;
+
+console.log(message);</code></pre>
+            </div>
+
+            <div class="note">
+                <strong>Kenapa TypeScript?</strong> TypeScript menambahkan type safety ke JavaScript, membantu menangkap bugs lebih awal, memberikan better IDE support dengan autocomplete, dan membuat refactoring lebih aman.
+            </div>
+
+            <a href="editor.html" class="try-button">Coba TypeScript Editor →</a>
+
+            <h2 id="setup">Setup & Install TypeScript</h2>
+            <p>Untuk mulai menggunakan TypeScript, Anda perlu menginstall Node.js dan TypeScript compiler.</p>
+
+            <div class="code-example">
+                <div class="code-header">Install TypeScript</div>
+                <pre><code>// Install TypeScript globally
+npm install -g typescript
+
+// Cek versi TypeScript
+tsc --version
+
+// Inisialisasi project TypeScript
+tsc --init
+
+// Compile file TypeScript
+tsc app.ts
+
+// Watch mode (auto compile)
+tsc --watch
+
+// Compile semua file
+tsc</code></pre>
+            </div>
+
+            <div class="code-example">
+                <div class="code-header">tsconfig.json</div>
+                <pre><code>{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "commonjs",
+    "lib": ["ES2020"],
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "declaration": true,
+    "sourceMap": true
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"]
+}</code></pre>
+            </div>
+
+            <h2 id="types">Basic Types</h2>
+            <p>TypeScript menyediakan berbagai tipe data dasar untuk membantu Anda mendeskripsikan data dengan lebih baik.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Types</div>
+                <pre><code>// Primitive types
+let nama: string = "John";
+let umur: number = 30;
+let isStudent: boolean = false;
+
+// Array types
+let numbers: number[] = [1, 2, 3, 4, 5];
+let names: Array&lt;string&gt; = ["John", "Jane"];
+
+// Tuple
+let person: [string, number] = ["John", 30];
+
+// Any (hindari jika memungkinkan)
+let data: any = "bisa apa saja";
+
+// Unknown (lebih aman dari any)
+let value: unknown = 10;
+
+// Void (untuk function tanpa return)
+function log(message: string): void {
+    console.log(message);
+}
+
+// Null dan Undefined
+let n: null = null;
+let u: undefined = undefined;</code></pre>
+            </div>
+
+            <h2 id="interfaces">Interfaces</h2>
+            <p>Interface mendefinisikan struktur object. Interface adalah cara untuk mendefinisikan contract dalam kode Anda.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Interfaces</div>
+                <pre><code>interface User {
+    id: number;
+    name: string;
+    email: string;
+    age?: number; // Optional property
+    readonly createdAt: Date; // Readonly property
+}
+
+const user: User = {
+    id: 1,
+    name: "John Doe",
+    email: "john@example.com",
+    createdAt: new Date()
+};
+
+// Interface dengan method
+interface Calculator {
+    add(a: number, b: number): number;
+    subtract(a: number, b: number): number;
+}
+
+const calc: Calculator = {
+    add: (a, b) => a + b,
+    subtract: (a, b) => a - b
+};
+
+// Extending interfaces
+interface Employee extends User {
+    department: string;
+    salary: number;
+}</code></pre>
+            </div>
+
+            <h2 id="classes">Classes</h2>
+            <p>TypeScript mendukung class-based object-oriented programming dengan features seperti inheritance, encapsulation, dan polymorphism.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Classes</div>
+                <pre><code>class Person {
+    private name: string;
+    protected age: number;
+    public email: string;
+
+    constructor(name: string, age: number, email: string) {
+        this.name = name;
+        this.age = age;
+        this.email = email;
+    }
+
+    public greet(): string {
+        return `Halo, nama saya ${this.name}`;
+    }
+
+    protected getAge(): number {
+        return this.age;
+    }
+}
+
+// Inheritance
+class Employee extends Person {
+    private salary: number;
+
+    constructor(name: string, age: number, email: string, salary: number) {
+        super(name, age, email);
+        this.salary = salary;
+    }
+
+    public getDetails(): string {
+        return `${this.greet()}, umur ${this.getAge()}`;
+    }
+}
+
+const emp = new Employee("John", 30, "john@example.com", 50000);
+console.log(emp.getDetails());</code></pre>
+            </div>
+
+            <h2 id="generics">Generics</h2>
+            <p>Generics memungkinkan Anda membuat component yang dapat bekerja dengan berbagai tipe data, bukan hanya satu.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Generics</div>
+                <pre><code>// Generic function
+function identity&lt;T&gt;(arg: T): T {
+    return arg;
+}
+
+let output1 = identity&lt;string&gt;("myString");
+let output2 = identity&lt;number&gt;(100);
+
+// Generic interface
+interface Box&lt;T&gt; {
+    value: T;
+}
+
+let stringBox: Box&lt;string&gt; = { value: "Hello" };
+let numberBox: Box&lt;number&gt; = { value: 42 };
+
+// Generic class
+class DataStorage&lt;T&gt; {
+    private data: T[] = [];
+
+    addItem(item: T): void {
+        this.data.push(item);
+    }
+
+    removeItem(item: T): void {
+        this.data = this.data.filter(i => i !== item);
+    }
+
+    getItems(): T[] {
+        return [...this.data];
+    }
+}
+
+const textStorage = new DataStorage&lt;string&gt;();
+textStorage.addItem("Hello");
+textStorage.addItem("World");</code></pre>
+            </div>
+
+            <h2 id="enums">Enums</h2>
+            <p>Enum adalah cara untuk memberikan nama yang lebih friendly ke set of numeric values.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Enums</div>
+                <pre><code>// Numeric enum
+enum Direction {
+    Up = 1,
+    Down,
+    Left,
+    Right
+}
+
+let dir: Direction = Direction.Up;
+
+// String enum
+enum Status {
+    Active = "ACTIVE",
+    Inactive = "INACTIVE",
+    Pending = "PENDING"
+}
+
+let userStatus: Status = Status.Active;
+
+// Const enum (lebih efisien)
+const enum Color {
+    Red,
+    Green,
+    Blue
+}
+
+let color: Color = Color.Red;</code></pre>
+            </div>
+
+            <h2 id="functions">Functions</h2>
+            <p>TypeScript memungkinkan Anda menambahkan type annotations ke parameter dan return values dari function.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Functions</div>
+                <pre><code>// Function dengan type annotations
+function add(a: number, b: number): number {
+    return a + b;
+}
+
+// Optional parameters
+function greet(name: string, greeting?: string): string {
+    return greeting ? `${greeting}, ${name}` : `Halo, ${name}`;
+}
+
+// Default parameters
+function multiply(a: number, b: number = 1): number {
+    return a * b;
+}
+
+// Rest parameters
+function sum(...numbers: number[]): number {
+    return numbers.reduce((total, n) => total + n, 0);
+}
+
+// Function overloading
+function process(value: string): string;
+function process(value: number): number;
+function process(value: string | number): string | number {
+    if (typeof value === "string") {
+        return value.toUpperCase();
+    }
+    return value * 2;
+}
+
+// Arrow function
+const divide = (a: number, b: number): number => a / b;</code></pre>
+            </div>
+
+            <h2 id="modules">Modules</h2>
+            <p>TypeScript mendukung ES6 modules untuk mengorganisir kode Anda.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Modules</div>
+                <pre><code>// math.ts
+export function add(a: number, b: number): number {
+    return a + b;
+}
+
+export function subtract(a: number, b: number): number {
+    return a - b;
+}
+
+export const PI = 3.14159;
+
+// Default export
+export default class Calculator {
+    add(a: number, b: number): number {
+        return a + b;
+    }
+}
+
+// app.ts
+import Calculator, { add, subtract, PI } from './math';
+import * as MathUtils from './math';
+
+const result = add(5, 3);
+const calc = new Calculator();
+console.log(MathUtils.PI);</code></pre>
+            </div>
+
+            <h2 id="decorators">Decorators</h2>
+            <p>Decorators adalah special declarations yang dapat dilampirkan ke class, method, accessor, property, atau parameter.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Decorators</div>
+                <pre><code>// Class decorator
+function sealed(constructor: Function) {
+    Object.seal(constructor);
+    Object.seal(constructor.prototype);
+}
+
+@sealed
+class BugReport {
+    type = "report";
+    title: string;
+
+    constructor(t: string) {
+        this.title = t;
+    }
+}
+
+// Method decorator
+function log(target: any, propertyKey: string, descriptor: PropertyDescriptor) {
+    const originalMethod = descriptor.value;
+    
+    descriptor.value = function(...args: any[]) {
+        console.log(`Calling ${propertyKey} with`, args);
+        return originalMethod.apply(this, args);
+    };
+}
+
+class Calculator {
+    @log
+    add(a: number, b: number): number {
+        return a + b;
+    }
+}</code></pre>
+            </div>
+
+            <h2 id="utility">Utility Types</h2>
+            <p>TypeScript menyediakan beberapa utility types untuk memfasilitasi transformasi type yang umum.</p>
+
+            <div class="code-example">
+                <div class="code-header">Contoh Utility Types</div>
+                <pre><code>interface User {
+    id: number;
+    name: string;
+    email: string;
+    age: number;
+}
+
+// Partial - semua property jadi optional
+type PartialUser = Partial&lt;User&gt;;
+
+// Required - semua property jadi required
+type RequiredUser = Required&lt;User&gt;;
+
+// Readonly - semua property jadi readonly
+type ReadonlyUser = Readonly&lt;User&gt;;
+
+// Pick - pilih property tertentu
+type UserPreview = Pick&lt;User, 'id' | 'name'&gt;;
+
+// Omit - exclude property tertentu
+type UserWithoutEmail = Omit&lt;User, 'email'&gt;;
+
+// Record - buat object type dengan key dan value type
+type UserRoles = Record&lt;string, string&gt;;
+const roles: UserRoles = {
+    admin: "Administrator",
+    user: "Regular User"
+};
+
+// ReturnType - dapatkan return type dari function
+function getUser() {
+    return { id: 1, name: "John" };
+}
+type UserReturn = ReturnType&lt;typeof getUser&gt;;</code></pre>
+            </div>
+
+            <h2 id="advanced">Advanced Types</h2>
+            <p>TypeScript memiliki advanced type features yang powerful untuk type manipulation dan composition.</p>
+
+            <div class="code-example">
+                <div class="code-header">Union & Intersection Types</div>
+                <pre><code>// Union Types - bisa salah satu dari beberapa types
+type StringOrNumber = string | number;
+
+function printId(id: StringOrNumber) {
+    if (typeof id === "string") {
+        console.log(id.toUpperCase());
+    } else {
+        console.log(id.toFixed(2));
+    }
+}
+
+// Intersection Types - kombinasi dari beberapa types
+interface Person {
+    name: string;
+    age: number;
+}
+
+interface Employee {
+    employeeId: number;
+    department: string;
+}
+
+type EmployeePerson = Person & Employee;
+
+const emp: EmployeePerson = {
+    name: "John",
+    age: 30,
+    employeeId: 12345,
+    department: "IT"
+};</code></pre>
+            </div>
+
+            <div class="code-example">
+                <div class="code-header">Type Guards & Type Narrowing</div>
+                <pre><code>// Type Guards
+function isString(value: unknown): value is string {
+    return typeof value === "string";
+}
+
+function processValue(value: string | number) {
+    if (isString(value)) {
+        console.log(value.toUpperCase());
+    } else {
+        console.log(value.toFixed(2));
+    }
+}
+
+// Discriminated Unions
+interface Circle {
+    kind: "circle";
+    radius: number;
+}
+
+interface Square {
+    kind: "square";
+    sideLength: number;
+}
+
+type Shape = Circle | Square;
+
+function getArea(shape: Shape): number {
+    switch (shape.kind) {
+        case "circle":
+            return Math.PI * shape.radius ** 2;
+        case "square":
+            return shape.sideLength ** 2;
+    }
+}</code></pre>
+            </div>
+
+            <div class="code-example">
+                <div class="code-header">Mapped Types</div>
+                <pre><code>// Mapped Types - transform properties
+type Nullable&lt;T&gt; = {
+    [P in keyof T]: T[P] | null;
+};
+
+interface User {
+    id: number;
+    name: string;
+    email: string;
+}
+
+type NullableUser = Nullable&lt;User&gt;;
+// Result: { id: number | null; name: string | null; email: string | null; }
+
+// Conditional Types
+type IsString&lt;T&gt; = T extends string ? true : false;
+
+type A = IsString&lt;string&gt;;  // true
+type B = IsString&lt;number&gt;;  // false
+
+// Template Literal Types
+type EmailLocale = "welcome" | "reset" | "verify";
+type EmailType = `${EmailLocale}_email`;
+// Result: "welcome_email" | "reset_email" | "verify_email"</code></pre>
+            </div>
+
+            <h2 id="async">Async/Await dengan TypeScript</h2>
+            <p>TypeScript memberikan type safety untuk asynchronous operations dengan Promise dan async/await.</p>
+
+            <div class="code-example">
+                <div class="code-header">Async/Await</div>
+                <pre><code>// Promise dengan TypeScript
+function fetchUser(id: number): Promise&lt;User&gt; {
+    return fetch(`/api/users/${id}`)
+        .then(response => response.json());
+}
+
+// Async/Await
+async function getUser(id: number): Promise&lt;User&gt; {
+    try {
+        const response = await fetch(`/api/users/${id}`);
+        const user: User = await response.json();
+        return user;
+    } catch (error) {
+        console.error("Error fetching user:", error);
+        throw error;
+    }
+}
+
+// Generic async function
+async function fetchData&lt;T&gt;(url: string): Promise&lt;T&gt; {
+    const response = await fetch(url);
+    return response.json();
+}
+
+// Usage
+interface Post {
+    id: number;
+    title: string;
+    body: string;
+}
+
+const post = await fetchData&lt;Post&gt;("/api/posts/1");
+console.log(post.title);</code></pre>
+            </div>
+
+            <div class="code-example">
+                <div class="code-header">Error Handling</div>
+                <pre><code>// Custom Error Types
+class ApiError extends Error {
+    constructor(
+        public statusCode: number,
+        message: string
+    ) {
+        super(message);
+        this.name = "ApiError";
+    }
+}
+
+// Type-safe error handling
+async function fetchWithErrorHandling&lt;T&gt;(
+    url: string
+): Promise&lt;T&gt; {
+    try {
+        const response = await fetch(url);
+        
+        if (!response.ok) {
+            throw new ApiError(
+                response.status,
+                `HTTP error! status: ${response.status}`
+            );
+        }
+        
+        return await response.json();
+    } catch (error) {
+        if (error instanceof ApiError) {
+            console.error(`API Error ${error.statusCode}:`, error.message);
+        } else if (error instanceof Error) {
+            console.error("Error:", error.message);
+        }
+        throw error;
+    }
+}</code></pre>
+            </div>
+
+            <h2 id="realworld">Real World Example: Todo App</h2>
+            <p>Contoh aplikasi Todo lengkap dengan TypeScript yang mendemonstrasikan berbagai konsep.</p>
+
+            <div class="code-example">
+                <div class="code-header">Todo App - Types & Interfaces</div>
+                <pre><code>// Types dan Interfaces
+interface Todo {
+    id: string;
+    title: string;
+    description: string;
+    completed: boolean;
+    priority: Priority;
+    createdAt: Date;
+    updatedAt: Date;
+}
+
+enum Priority {
+    Low = "LOW",
+    Medium = "MEDIUM",
+    High = "HIGH"
+}
+
+type TodoInput = Omit&lt;Todo, 'id' | 'createdAt' | 'updatedAt'&gt;;
+
+interface TodoFilter {
+    completed?: boolean;
+    priority?: Priority;
+    searchTerm?: string;
+}
+
+// API Response Types
+interface ApiResponse&lt;T&gt; {
+    success: boolean;
+    data?: T;
+    error?: string;
+}</code></pre>
+            </div>
+
+            <div class="code-example">
+                <div class="code-header">Todo App - Service Class</div>
+                <pre><code>class TodoService {
+    private todos: Map&lt;string, Todo&gt; = new Map();
+
+    // Create
+    async createTodo(input: TodoInput): Promise&lt;Todo&gt; {
+        const todo: Todo = {
+            id: this.generateId(),
+            ...input,
+            createdAt: new Date(),
+            updatedAt: new Date()
+        };
+        
+        this.todos.set(todo.id, todo);
+        return todo;
+    }
+
+    // Read
+    async getTodo(id: string): Promise&lt;Todo | undefined&gt; {
+        return this.todos.get(id);
+    }
+
+    async getAllTodos(filter?: TodoFilter): Promise&lt;Todo[]&gt; {
+        let todos = Array.from(this.todos.values());
+
+        if (filter) {
+            if (filter.completed !== undefined) {
+                todos = todos.filter(t => t.completed === filter.completed);
+            }
+            
+            if (filter.priority) {
+                todos = todos.filter(t => t.priority === filter.priority);
+            }
+            
+            if (filter.searchTerm) {
+                const term = filter.searchTerm.toLowerCase();
+                todos = todos.filter(t => 
+                    t.title.toLowerCase().includes(term) ||
+                    t.description.toLowerCase().includes(term)
+                );
+            }
+        }
+
+        return todos;
+    }
+
+    // Update
+    async updateTodo(id: string, updates: Partial&lt;TodoInput&gt;): Promise&lt;Todo&gt; {
+        const todo = this.todos.get(id);
+        
+        if (!todo) {
+            throw new Error(`Todo with id ${id} not found`);
+        }
+
+        const updatedTodo: Todo = {
+            ...todo,
+            ...updates,
+            updatedAt: new Date()
+        };
+
+        this.todos.set(id, updatedTodo);
+        return updatedTodo;
+    }
+
+    // Delete
+    async deleteTodo(id: string): Promise&lt;boolean&gt; {
+        return this.todos.delete(id);
+    }
+
+    // Toggle completion
+    async toggleComplete(id: string): Promise&lt;Todo&gt; {
+        const todo = this.todos.get(id);
+        
+        if (!todo) {
+            throw new Error(`Todo with id ${id} not found`);
+        }
+
+        return this.updateTodo(id, { completed: !todo.completed });
+    }
+
+    private generateId(): string {
+        return `todo_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+    }
+}</code></pre>
+            </div>
+
+            <div class="code-example">
+                <div class="code-header">Todo App - Usage Example</div>
+                <pre><code>// Inisialisasi service
+const todoService = new TodoService();
+
+// Create todos
+async function demo() {
+    const todo1 = await todoService.createTodo({
+        title: "Belajar TypeScript",
+        description: "Pelajari advanced types dan generics",
+        completed: false,
+        priority: Priority.High
+    });
+
+    const todo2 = await todoService.createTodo({
+        title: "Build Todo App",
+        description: "Buat aplikasi todo dengan TypeScript",
+        completed: false,
+        priority: Priority.Medium
+    });
+
+    // Get all todos
+    const allTodos = await todoService.getAllTodos();
+    console.log("All todos:", allTodos);
+
+    // Filter todos
+    const highPriorityTodos = await todoService.getAllTodos({
+        priority: Priority.High
+    });
+    console.log("High priority:", highPriorityTodos);
+
+    // Update todo
+    await todoService.updateTodo(todo1.id, {
+        completed: true
+    });
+
+    // Toggle completion
+    await todoService.toggleComplete(todo2.id);
+
+    // Search todos
+    const searchResults = await todoService.getAllTodos({
+        searchTerm: "TypeScript"
+    });
+    console.log("Search results:", searchResults);
+
+    // Delete todo
+    await todoService.deleteTodo(todo1.id);
+}
+
+demo();</code></pre>
+            </div>
+
+            <div class="note">
+                <strong>Best Practices:</strong>
+                <ul style="margin-top: 10px; margin-left: 20px;">
+                    <li>Gunakan <code>strict: true</code> di tsconfig.json</li>
+                    <li>Hindari <code>any</code>, gunakan <code>unknown</code> jika perlu</li>
+                    <li>Buat interfaces untuk object shapes yang kompleks</li>
+                    <li>Gunakan enums untuk nilai yang terbatas</li>
+                    <li>Manfaatkan utility types (Partial, Pick, Omit, dll)</li>
+                    <li>Gunakan generics untuk reusable components</li>
+                    <li>Type guard untuk runtime type checking</li>
+                </ul>
+            </div>
+
+            <div class="note">
+                <strong>Tips:</strong> TypeScript membantu menangkap error saat development, bukan runtime. Gunakan strict mode untuk type checking yang lebih ketat. Compile TypeScript dengan <code>tsc</code> command untuk menghasilkan JavaScript.
+            </div>
+
+            <div class="nav-buttons">
+                <a href="react-tutorial.html">← Tutorial React</a>
+                <a href="java-tutorial.html">Tutorial Java →</a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 LearnCode. Tutorial Pemrograman untuk Semua.</p>
+    </footer>
+</body>
+</html>
